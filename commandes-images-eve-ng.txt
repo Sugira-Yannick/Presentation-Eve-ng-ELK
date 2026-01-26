@@ -1,0 +1,18 @@
+
+# Sur votre serveur EVE-NG
+ps aux | grep qemu-kvm
+virsh list --all
+brctl show
+
+
+# 1. Montre les processus QEMU/KVM
+ps aux | grep -E "(qemu|kvm)" | head -10
+
+# 2. Montre les bridges réseau
+brctl show
+
+# 3. Montre les VMs en cours d'exécution
+virsh list
+
+# 4. Montre les interfaces réseau
+ip addr show
