@@ -1,0 +1,2377 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>EVE-NG & Stack ELK – Présentation Complète</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+
+<style>
+:root {
+  --primary: #38bdf8;
+  --accent: #22c55e;
+  --danger: #ef4444;
+  --warning: #f59e0b;
+  --dark-bg: #0f172a;
+  --darker-bg: #020617;
+  --light-bg: #ffffff;
+  --card-bg-light: #f8fafc; /* Fond clair pour les cartes */
+  --card-bg-dark: #1e293b; /* Fond sombre pour certains éléments */
+  --text-dark: #1e293b;
+  --text-medium: #475569;
+  --text-light: #e5e7eb;
+  --muted: #64748b;
+  --border-light: #e2e8f0;
+}
+
+* { 
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: #ffffff;
+  color: var(--text-dark);
+  line-height: 1.6;
+  height: 100vh;
+  overflow: hidden;
+}
+
+/* CONTENEUR PRINCIPAL */
+.slides-container {
+  width: 100%;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* WRAPPER DES SLIDES */
+.slides-wrapper {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.5s ease-in-out;
+}
+
+/* SLIDES */
+.slide {
+  flex: 0 0 100vw;
+  height: 100vh;
+  padding: 2rem 10%;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--primary) #f1f5f9;
+  background: #ffffff;
+}
+
+.slide::-webkit-scrollbar {
+  width: 8px;
+}
+
+.slide::-webkit-scrollbar-track {
+  background: #f1f5f9;
+  border-radius: 4px;
+}
+
+.slide::-webkit-scrollbar-thumb {
+  background: var(--primary);
+  border-radius: 4px;
+}
+
+/* SLIDE HEADER - MODIFIÉ EN FOND BLANC */
+.slide.header-slide {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  background: #ffffff; /* Fond blanc maintenant */
+  padding: 2rem;
+  position: relative;
+  overflow: hidden;
+  color: var(--text-dark); /* Texte foncé sur fond blanc */
+}
+
+.header-slide::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: 
+    radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(34, 197, 94, 0.05) 0%, transparent 50%);
+  z-index: 0;
+}
+
+.header-content {
+  position: relative;
+  z-index: 1;
+  max-width: 800px;
+}
+
+/* SLIDES DE CONTENU */
+.content-slide {
+  background: #ffffff;
+  color: var(--text-dark);
+}
+
+/* TITRES */
+h1 {
+  font-size: 3.5rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin-bottom: 1rem;
+  line-height: 1.2;
+}
+
+h2 {
+  font-size: 2.5rem;
+  color: var(--primary);
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 3px solid var(--accent);
+  display: inline-block;
+}
+
+h3 {
+  font-size: 1.5rem;
+  color: var(--accent);
+  margin: 1.5rem 0 1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+h3 i {
+  font-size: 1.3rem;
+}
+
+h4 {
+  font-size: 1.2rem;
+  color: var(--text-medium);
+  margin: 1rem 0 0.5rem;
+  font-weight: 600;
+}
+
+/* CARTES - MODIFIÉES POUR FOND CLAIR */
+.card {
+  background: var(--card-bg-light);
+  border-radius: 12px;
+  padding: 2rem;
+  margin: 1.5rem 0;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  border-left: 4px solid var(--primary);
+  transition: transform 0.3s, box-shadow 0.3s;
+  color: var(--text-dark); /* Texte foncé dans les cartes */
+  border: 1px solid var(--border-light);
+}
+
+.card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+}
+
+.card-highlight {
+  border-left-color: var(--accent);
+  background: linear-gradient(to right, rgba(34, 197, 94, 0.05), var(--card-bg-light));
+}
+
+.card-warning {
+  border-left-color: var(--warning);
+  background: linear-gradient(to right, rgba(245, 158, 11, 0.05), var(--card-bg-light));
+}
+
+.card-dark {
+  background: var(--card-bg-dark);
+  color: var(--text-light);
+  border: 1px solid rgba(56, 189, 248, 0.2);
+}
+
+/* LISTES */
+ul, ol {
+  margin-left: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+li {
+  margin-bottom: 0.5rem;
+  padding-left: 0.5rem;
+  color: var(--text-dark); /* Texte foncé dans les listes */
+}
+
+.card-dark li {
+  color: var(--text-light); /* Texte clair dans les cartes sombres */
+}
+
+/* PLACEHOLDER POUR CAPTURES - MODIFIÉ POUR LES IMAGES */
+.image-placeholder {
+  margin: 1.5rem 0;
+  width: 100%;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: var(--muted);
+  font-style: italic;
+  background: rgba(100, 116, 139, 0.05);
+  padding: 1rem;
+  text-align: center;
+  border: 1px solid var(--border-light);
+  overflow: hidden;
+}
+
+.image-placeholder .placeholder-image {
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  object-fit: contain;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  cursor: zoom-in;
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.image-placeholder .placeholder-image:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+.image-placeholder i {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--primary);
+}
+
+/* GRID POUR MULTIPLES CAPTURES */
+.capture-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 1.5rem;
+  margin: 1.5rem 0;
+}
+
+.capture-item {
+  border: 1px solid var(--border-light);
+  border-radius: 8px;
+  padding: 1rem;
+  text-align: center;
+  background: #ffffff;
+  color: var(--text-dark);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* BADGES */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-right: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.badge-primary {
+  background: rgba(56, 189, 248, 0.1);
+  color: var(--primary);
+  border: 1px solid rgba(56, 189, 248, 0.3);
+}
+
+.badge-accent {
+  background: rgba(34, 197, 94, 0.1);
+  color: var(--accent);
+  border: 1px solid rgba(34, 197, 94, 0.3);
+}
+
+.badge-warning {
+  background: rgba(245, 158, 11, 0.1);
+  color: var(--warning);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+}
+
+/* NAVIGATION */
+.nav-arrows {
+  position: fixed;
+  top: 50%;
+  left: 0;
+  right: 0;
+  transform: translateY(-50%);
+  display: flex;
+  justify-content: space-between;
+  padding: 0 1.5rem;
+  z-index: 100;
+  pointer-events: none;
+}
+
+.arrow {
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--primary);
+  border: 2px solid var(--primary);
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s;
+  pointer-events: all;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.arrow:hover {
+  background: var(--primary);
+  color: white;
+  transform: scale(1.1);
+  box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+}
+
+/* INDICATEURS DE SLIDE */
+.slide-indicators {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.75rem;
+  z-index: 100;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 0.75rem 1.5rem;
+  border-radius: 30px;
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-light);
+}
+
+.indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #cbd5e1;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+
+.indicator.active {
+  background: var(--primary);
+  transform: scale(1.3);
+  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+}
+
+/* PROGRESS BAR */
+.progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 4px;
+  background: var(--primary);
+  z-index: 101;
+  transition: width 0.3s;
+}
+
+/* FOOTER */
+footer {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  text-align: center;
+  padding: 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+  background: rgba(255, 255, 255, 0.9);
+  z-index: 99;
+  backdrop-filter: blur(10px);
+  border-top: 1px solid var(--border-light);
+}
+
+/* TABLEAU */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 1.5rem 0;
+  background: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  color: var(--text-dark);
+  border: 1px solid var(--border-light);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+th, td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-light);
+}
+
+th {
+  background: rgba(56, 189, 248, 0.05);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+tr:hover {
+  background: rgba(56, 189, 248, 0.02);
+}
+
+/* CODE - Conserve le fond sombre pour le contraste syntaxique */
+.code-block {
+  background: #1a1f2e;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin: 1.5rem 0;
+  font-family: 'Courier New', monospace;
+  overflow-x: auto;
+  border-left: 4px solid var(--accent);
+  color: var(--text-light);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.code-block code {
+  color: #7dd3fc;
+  font-size: 0.95rem;
+}
+
+/* RESPONSIVE */
+@media (max-width: 1024px) {
+  .slide {
+    padding: 1.5rem 8%;
+  }
+  
+  h1 {
+    font-size: 2.8rem;
+  }
+  
+  h2 {
+    font-size: 2.2rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .slide {
+    padding: 1.5rem 5%;
+  }
+  
+  h1 {
+    font-size: 2.2rem;
+  }
+  
+  h2 {
+    font-size: 1.8rem;
+  }
+  
+  h3 {
+    font-size: 1.3rem;
+  }
+  
+  .arrow {
+    width: 50px;
+    height: 50px;
+    font-size: 1.3rem;
+  }
+  
+  .nav-arrows {
+    padding: 0 1rem;
+  }
+  
+  .slide-indicators {
+    padding: 0.5rem 1rem;
+  }
+  
+  .capture-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ANIMATION D'ENTRÉE */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 0.6s ease-out forwards;
+}
+
+/* Texte dans les slides de contenu */
+.content-slide p:not(.card p) {
+  color: var(--text-medium);
+  margin-bottom: 1rem;
+  line-height: 1.7;
+}
+
+.content-slide ul:not(.card ul) {
+  color: var(--text-medium);
+}
+
+.content-slide li:not(.card li) {
+  color: var(--text-medium);
+}
+
+/* Styles spécifiques pour les éléments dans les cartes */
+.card p {
+  color: var(--text-medium);
+  line-height: 1.7;
+}
+
+.card strong {
+  color: var(--text-dark);
+  font-weight: 600;
+}
+
+.card-dark p {
+  color: var(--text-light);
+}
+
+.card-dark strong {
+  color: #ffffff;
+}
+
+/* Éléments d'information dans les cartes */
+.info-box {
+  margin-top: 1.5rem;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background: rgba(56, 189, 248, 0.05);
+  border-left: 4px solid var(--primary);
+}
+
+.warning-box {
+  margin-top: 1.5rem;
+  padding: 1rem;
+  border-radius: 8px;
+  background: rgba(239, 68, 68, 0.05);
+  border-left: 4px solid var(--danger);
+  color: var(--text-dark);
+}
+
+.warning-box i {
+  color: var(--danger);
+}
+
+/* Styles pour les diagrammes Mermaid */
+.mermaid-container {
+  margin: 1.5rem 0;
+  background: #ffffff;
+  border-radius: 8px;
+  padding: 1.5rem;
+  border: 1px solid var(--border-light);
+  overflow-x: auto;
+  text-align: center;
+}
+
+.mermaid-diagram {
+  display: inline-block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* Version badges */
+.version-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.4rem 0.8rem;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(56, 189, 248, 0.2));
+  border: 1px solid rgba(56, 189, 248, 0.3);
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin: 0.2rem 0.5rem 0.2rem 0;
+}
+
+/* Composants ELK spécifiques */
+.elastic-badge { color: #005571; background: rgba(0, 85, 113, 0.1); border-color: rgba(0, 85, 113, 0.3); }
+.filebeat-badge { color: #00A69B; background: rgba(0, 166, 155, 0.1); border-color: rgba(0, 166, 155, 0.3); }
+.kibana-badge { color: #F04E98; background: rgba(240, 78, 152, 0.1); border-color: rgba(240, 78, 152, 0.3); }
+
+/* MODAL DE ZOOM POUR IMAGES */
+.image-modal {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0, 0, 0, 0.9);
+  z-index: 1000;
+  cursor: zoom-out;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+}
+
+.image-modal.active {
+  display: flex;
+  animation: fadeIn 0.3s ease-out;
+}
+
+.image-modal-content {
+  max-width: 90%;
+  max-height: 90%;
+  object-fit: contain;
+  border-radius: 8px;
+  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+  transform: scale(0.95);
+  opacity: 0;
+  transition: transform 0.3s ease-out, opacity 0.3s ease-out;
+}
+
+.image-modal.active .image-modal-content {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.image-modal-caption {
+  position: absolute;
+  bottom: 2rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: white;
+  font-size: 1.1rem;
+  padding: 1rem;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(10px);
+}
+
+.image-modal-close {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  border: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s;
+}
+
+.image-modal-close:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: rotate(90deg);
+}
+
+/* Style pour les images cliquables */
+.clickable-image {
+  cursor: zoom-in;
+  transition: transform 0.3s, box-shadow 0.3s;
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 8px;
+  border: 1px solid var(--border-light);
+}
+
+.clickable-image:hover {
+  transform: scale(1.02);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+/* Images pleine largeur */
+.full-width-image {
+  width: 100%;
+  height: auto;
+  max-height: 400px;
+  object-fit: contain;
+  border-radius: 8px;
+  margin: 1.5rem 0;
+  border: 1px solid var(--border-light);
+}
+
+/* Images dans les capture-grid */
+.capture-grid img {
+  width: 100%;
+  height: auto;
+  max-height: 200px;
+  object-fit: contain;
+  border-radius: 4px;
+  margin-bottom: 1rem;
+  cursor: zoom-in;
+  transition: transform 0.3s;
+}
+
+.capture-grid img:hover {
+  transform: scale(1.05);
+}
+</style>
+</head>
+
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- CONTENEUR PRINCIPAL -->
+<div class="slides-container">
+  
+  <!-- WRAPPER DES SLIDES -->
+  <div class="slides-wrapper" id="slidesWrapper">
+    
+    <!-- SLIDE 1: TITRE - MAINTENANT FOND BLANC -->
+    <section class="slide header-slide">
+      <div class="header-content fade-in">
+        <h1><i class="fas fa-server"></i> EVE-NG & Stack ELK</h1>
+        <p style="font-size: 1.5rem; color: var(--accent); margin-bottom: 0.5rem;">
+          Laboratoire d'Infrastructure Sécurisée & SOC
+        </p>
+        <p style="font-size: 1.2rem; color: var(--text-medium); margin-bottom: 2rem;">
+          Formation Administrateur d'Infrastructure Sécurisée
+        </p>
+        
+        <div class="card" style="max-width: 600px; margin: 2rem auto; background: var(--card-bg-light);">
+          <p style="text-align: center; margin-bottom: 1rem;">
+            <i class="fas fa-user-graduate" style="color: var(--accent); font-size: 1.5rem;"></i>
+          </p>
+          <p style="color: var(--text-dark);"><strong>Nom :</strong> Sugira</p>
+          <p style="color: var(--text-dark);"><strong>Prénom :</strong> Yannick</p>
+          <p style="color: var(--text-dark);"><strong>Centre de formation :</strong> AFCI</p>
+          <p style="color: var(--text-dark);"><strong>Date :</strong> Janvier 2025</p>
+        </div>
+        
+      </div>
+    </section>
+    
+    <!-- SLIDE 2: INTRODUCTION -->
+    <section class="slide content-slide">
+      <h2><i class="fas fa-door-open"></i> Introduction Générale</h2>
+      
+      <div class="card fade-in">
+        <p style="color: var(--text-medium);">Les infrastructures informatiques modernes sont devenues <strong style="color: var(--text-dark);">hybrides, virtualisées et fortement exposées aux menaces</strong>. L'administrateur d'infrastructure sécurisée doit être capable de :</p>
+        
+        <ul>
+          <li style="color: var(--text-medium);">
+            <i class="fas fa-pencil-ruler" style="color: var(--accent);"></i> 
+            <strong style="color: var(--text-dark);">Concevoir</strong> des architectures résilientes
+          </li>
+          <li style="color: var(--text-medium);">
+            <i class="fas fa-vial" style="color: var(--accent);"></i> 
+            <strong style="color: var(--text-dark);">Tester</strong> des configurations en environnement isolé
+          </li>
+          <li style="color: var(--text-medium);">
+            <i class="fas fa-eye" style="color: var(--accent);"></i> 
+            <strong style="color: var(--text-dark);">Superviser</strong> en temps réel les flux et événements
+          </li>
+          <li style="color: var(--text-medium);">
+            <i class="fas fa-shield-alt" style="color: var(--accent);"></i> 
+            <strong style="color: var(--text-dark);">Sécuriser</strong> contre les menaces internes et externes
+          </li>
+        </ul>
+        
+        <div class="info-box">
+          <h4><i class="fas fa-bullseye"></i> Objectif du Laboratoire</h4>
+          <p style="color: var(--text-medium);">Créer un environnement professionnel basé sur <strong style="color: var(--text-dark);">EVE-NG</strong> et le <strong style="color: var(--text-dark);">Stack ELK</strong> permettant de reproduire fidèlement des scénarios d'entreprise, depuis l'émulation réseau jusqu'à la supervision sécurité.</p>
+        </div>
+      </div>
+      
+      <p style="color: var(--text-medium); margin-top: 1rem;">
+        <i class="fas fa-info-circle" style="color: var(--primary);"></i> Ce laboratoire pédagogique permet de développer des compétences opérationnelles dans un environnement contrôlé.
+      </p>
+    </section>
+    
+    <!-- SLIDE 3: EVE-NG PRÉSENTATION -->
+    <section class="slide content-slide">
+      <h2><i class="fas fa-network-wired"></i> 1. EVE-NG : Plateforme d'émulation réseau</h2>
+      
+      <div class="card fade-in">
+        <h3><i class="fas fa-desktop"></i> 1.1 Présentation générale</h3>
+        <p style="color: var(--text-medium);"><strong style="color: var(--text-dark);">EVE-NG (Emulated Virtual Environment - Next Generation)</strong> est une plateforme d'émulation réseau professionnelle. Elle permet de créer des topologies complexes intégrant :</p>
+        
+        <div class="capture-grid">
+          <div class="capture-item">
+            <span class="badge badge-primary">Routeurs</span>
+            <span class="badge badge-primary">Switches</span>
+            <span class="badge badge-primary">Firewalls</span>
+          </div>
+          <div class="capture-item">
+            <span class="badge badge-accent">Serveurs</span>
+            <span class="badge badge-accent">Clients</span>
+            <span class="badge badge-accent">Outils de sécurité</span>
+          </div>
+        </div>
+        
+        <p style="color: var(--text-medium);"><i class="fas fa-info-circle" style="color: var(--primary);"></i> Utilise de <strong style="color: var(--text-dark);">véritables images systèmes</strong> (Cisco IOS, FortiOS, Linux, Windows) pour une émulation réaliste.</p>
+        
+        <div class="info-box" style="margin-top: 1.5rem;">
+          <h4><i class="fas fa-info-circle"></i> Informations clés EVE-NG</h4>
+          <p style="color: var(--text-medium);">
+            <strong style="color: var(--text-dark);">Propriétaire/Développeur :</strong> EVE-NG Community & Professional Edition par <strong>Nikolay Korotkiy</strong><br>
+            <strong style="color: var(--text-dark);">Licence :</strong> Communauté (GPL) et Professionnelle (commerciale)<br>
+            <strong style="color: var(--text-dark);">Versions principales :</strong> 
+            <span class="version-badge">Community 5.0</span>
+            <span class="version-badge">Professional 5.0</span>
+            <span class="version-badge">Pro 6.0 (dernière)</span><br>
+            <strong style="color: var(--text-dark);">Base système :</strong> Ubuntu Server (18.04/20.04/22.04 LTS)
+          </p>
+        </div>
+      </div>
+      
+      <div class="card card-highlight fade-in">
+        <h3><i class="fas fa-sitemap"></i> 1.2 Architecture technique</h3>
+        <p style="color: var(--text-medium);">EVE-NG repose sur une architecture robuste :</p>
+        
+        <ul>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Hyperviseur</strong> : KVM fonctionnant sur Ubuntu Server</li>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Virtualisation</strong> : QEMU pour les équipements réseau</li>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Interconnexion</strong> : Bridges Linux (br0, br1, br2...)</li>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Interface</strong> : Web (Apache/Nginx) pour administration centralisée</li>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Stockage</strong> : LVM pour gestion des images et snapshots</li>
+        </ul>
+        
+        <div class="mermaid-container">
+          <div class="mermaid">
+            graph TD
+              A[Utilisateur] -->|HTTPS| B[Interface Web EVE-NG]
+              B -->|Apache/Nginx + PHP| C[Base MySQL]
+              B -->|Orchestration| D[Hyperviseur KVM]
+              D -->|VMs| E[QEMU]
+              E -->|Images| F[Routeurs/Switches<br>Cisco/Juniper/Fortinet]
+              E -->|Images| G[Serveurs Linux/Windows]
+              E -->|Images| H[Pare-feux Palo Alto/CheckPoint]
+              F -->|Réseau| I[Bridges Linux<br>br0, br1, br2...]
+              G -->|Réseau| I
+              H -->|Réseau| I
+              I -->|Cloud| J[Réseau Physique]
+              
+              subgraph "Couche Application"
+                B
+                C
+              end
+              
+              subgraph "Couche Virtualisation"
+                D
+                E
+              end
+              
+              subgraph "Couche Émulation"
+                F
+                G
+                H
+              end
+              
+              subgraph "Couche Réseau"
+                I
+                J
+              end
+              
+              style A fill:#f9f9f9,stroke:#38bdf8,stroke-width:2px
+              style B fill:#e3f2fd,stroke:#38bdf8,stroke-width:2px
+              style D fill:#e8f5e9,stroke:#22c55e,stroke-width:2px
+              style E fill:#f3e5f5,stroke:#8b5cf6,stroke-width:2px
+              style F fill:#fff3e0,stroke:#f59e0b,stroke-width:2px
+              style I fill:#e0f2fe,stroke:#0ea5e9,stroke-width:2px
+          </div>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 1 : Architecture modulaire d'EVE-NG</p>
+        </div>
+      </div>
+      
+      <div class="card card-highlight fade-in">
+        <h3><i class="fas fa-sitemap"></i> 1.2 Architecture technique (Images)</h3>
+        
+        <img src="images/eve-ng-architecture-interne.png" 
+             alt="Architecture complète EVE-NG"
+             class="clickable-image"
+             onclick="openImageModal('images/eve-ng-architecture-interne.png', 'Architecture EVE-NG', 'Figure 1 : Architecture EVE-NG montrant KVM, QEMU, bridges Linux et interface web')">
+        
+        <p style="color: var(--muted); font-size: 0.9rem; text-align: center;">
+          Figure 1 : Architecture EVE-NG montrant KVM, QEMU, bridges Linux et interface web
+        </p>
+        
+        <img src="images/qemu-kvm-pnet-2.png" 
+             alt="Architecture QEMU KVM"
+             class="clickable-image"
+             onclick="openImageModal('images/qemu-kvm-images-pnet-2.png', 'Architecture QEMU KVM', 'Figure 2 : Architecture QEMU et KVM dans EVE-NG')">
+        
+        <p style="color: var(--muted); font-size: 0.9rem; text-align: center;">
+          Figure 2 : Architecture QEMU et KVM dans EVE-NG
+        </p>
+        
+        <img src="images/qemu-kvm-pnet-1.png" 
+             alt="Images réseau EVE-NG"
+             class="clickable-image"
+             onclick="openImageModal('images/qemu-kvm-images-pnet-1.png', 'Images réseau EVE-NG', 'Figure 3 : Images réseau et configuration dans EVE-NG')">
+        
+        <p style="color: var(--muted); font-size: 0.9rem; text-align: center;">
+          Figure 3 : Images réseau et configuration dans EVE-NG
+        </p>
+      </div>
+      
+      <div class="info-box" style="margin-top: 1.5rem;">
+        <h4><i class="fas fa-cogs"></i> Comment fonctionne EVE-NG ?</h4>
+        <p style="color: var(--text-medium);">
+          <strong style="color: var(--text-dark);">1. Orchestration via interface web :</strong> L'utilisateur crée une topologie via l'interface web qui génère des configurations XML pour KVM.<br>
+          <strong style="color: var(--text-dark);">2. Virtualisation avec KVM :</strong> KVM utilise l'extension de virtualisation du CPU (Intel VT-x/AMD-V) pour exécuter les VMs.<br>
+          <strong style="color: var(--text-dark);">3. Émulation matérielle avec QEMU :</strong> QEMU simule le matériel spécifique (cartes réseau, CPU) pour chaque image d'équipement.<br>
+          <strong style="color: var(--text-dark);">4. Réseau via bridges Linux :</strong> Les bridges agissent comme des switchs virtuels interconnectant toutes les VMs.<br>
+          <strong style="color: var(--text-dark);">5. Console d'accès :</strong> Chaque nœud est accessible via Telnet/SSH sur des ports spécifiques (2001, 2002...).
+        </p>
+      </div>
+      
+      <p style="color: var(--text-medium); margin-top: 1rem;">
+        <i class="fas fa-lightbulb" style="color: var(--warning);"></i> EVE-NG supporte plus de 20 vendeurs différents, permettant de créer des environnements multi-technologiques.
+      </p>
+    </section>
+    
+    <!-- SLIDE 4: EVE-NG FONCTIONNALITÉS -->
+    <section class="slide content-slide">
+      <h2><i class="fas fa-cogs"></i> Fonctionnalités EVE-NG & Sécurité</h2>
+      
+      <div class="card fade-in">
+        <h3><i class="fas fa-star"></i> 1.3 Fonctionnalités avancées</h3>
+        
+        <table>
+          <thead>
+            <tr>
+              <th>Fonctionnalité</th>
+              <th>Description</th>
+              <th>Bénéfice</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Support multi-vendeurs</strong></td>
+              <td>Cisco, Juniper, Fortinet, Palo Alto, Linux, Windows...</td>
+              <td>Écosystème complet et réaliste</td>
+            </tr>
+            <tr>
+              <td><strong>Topologies dynamiques</strong></td>
+              <td>Création/modification à la volée</td>
+              <td>Flexibilité dans les tests</td>
+            </tr>
+            <tr>
+              <td><strong>Snapshots & sauvegardes</strong></td>
+              <td>Capture d'état et restauration</td>
+              <td>Reproductibilité des scénarios</td>
+            </tr>
+            <tr>
+              <td><strong>Accès HTML5/VNC</strong></td>
+              <td>Console navigateur sans plugin</td>
+              <td>Accessibilité multiplateforme</td>
+            </tr>
+            <tr>
+              <td><strong>Connexion physique</strong></td>
+              <td>Liaison avec réseau réel</td>
+              <td>Tests hybrides</td>
+            </tr>
+          </tbody>
+        </table>
+        
+        <div class="card card-highlight fade-in">
+          <h3><i class="fas fa-sitemap"></i> Interface Web EVE-NG (Dashboard)</h3>
+          
+          <img src="images/Capture-Interface-Web-EVE-NG.png" 
+               alt="Interface Web EVE-NG"
+               class="clickable-image"
+               onclick="openImageModal('images/Capture-Interface-Web-EVE-NG.png', 'Interface Web EVE-NG', 'Vue d\'ensemble des topologies et nœuds')">
+          
+          <p style="color: var(--muted); font-size: 0.9rem; text-align: center;">
+            Figure 1 : Vue d'ensemble des topologies et nœuds
+          </p>
+        </div>
+        
+        <div class="card card-highlight fade-in">
+          <h3><i class="fas fa-sitemap"></i> Console d'accès aux équipements</h3>
+          
+          <img src="images/Capture-Console-acces-aux-equipements.png" 
+               alt="Console accès équipements"
+               class="clickable-image"
+               onclick="openImageModal('images/Capture-Console-acces-aux-equipements.png', 'Console accès équipements', 'Accès Telnet/SSH via navigateur')">
+          
+          <p style="color: var(--muted); font-size: 0.9rem; text-align: center;">
+            Figure 2 : Accès Telnet/SSH via navigateur
+          </p>
+        </div>
+      </div>
+      
+      <div class="card card-highlight fade-in">
+        <h3><i class="fas fa-shield-alt"></i> 1.4 Apport sécurité</h3>
+        <p style="color: var(--text-medium);">EVE-NG permet de :</p>
+        
+        <div class="capture-grid">
+          <div class="capture-item">
+            <h4><i class="fas fa-object-group"></i> Segmentation</h4>
+            <p style="color: var(--text-medium);">Création de VLANs, VRF, zones de sécurité</p>
+          </div>
+          <div class="capture-item">
+            <h4><i class="fas fa-bug"></i> Simulation d'attaques</h4>
+            <p style="color: var(--text-medium);">Scan, exploitation, mouvement latéral</p>
+          </div>
+          <div class="capture-item">
+            <h4><i class="fas fa-filter"></i> Test de règles</h4>
+            <p style="color: var(--text-medium);">Validation des politiques firewall/IDS</p>
+          </div>
+          <div class="capture-item">
+            <h4><i class="fas fa-clipboard-check"></i> Validation d'architectures</h4>
+            <p style="color: var(--text-medium);">Test avant déploiement en production</p>
+          </div>
+        </div>
+        
+        <div class="warning-box">
+          <p><i class="fas fa-exclamation-triangle" style="color: var(--danger);"></i> <strong style="color: var(--text-dark);">Important :</strong> Toutes les activités malveillantes sont confinées au laboratoire, sans impact sur les systèmes de production.</p>
+        </div>
+        
+        <div class="image-placeholder">
+          <img src="images/placeholder.jpg" 
+               alt="Test de règles firewall dans EVE-NG" 
+               class="placeholder-image"
+               onclick="openImageModal('images/placeholder.jpg', 'Test de règles firewall', 'Validation des politiques de sécurité entre zones')">
+          <p>Capture – Test de règles firewall dans EVE-NG</p>
+          <small>Validation des politiques de sécurité entre zones</small>
+        </div>
+      </div>
+    </section>
+    
+    <!-- SLIDE 5: INSTALLATION EVE-NG -->
+    <section class="slide content-slide">
+      <h2><i class="fas fa-download"></i> 2. Installation et configuration EVE-NG</h2>
+      
+      <div class="card fade-in">
+        <h3><i class="fas fa-clipboard-list"></i> 2.1 Pré-requis matériels et logiciels</h3>
+        
+        <div class="capture-grid">
+          <div class="capture-item">
+            <h4><i class="fas fa-microchip"></i> Matériel</h4>
+            <ul style="text-align: left; margin-top: 0.5rem;">
+              <li style="color: var(--text-medium);">CPU : 4+ cœurs (Intel VT-x/AMD-V)</li>
+              <li style="color: var(--text-medium);">RAM : 16+ Go (32 Go recommandé)</li>
+              <li style="color: var(--text-medium);">Stockage : 100+ Go SSD</li>
+              <li style="color: var(--text-medium);">Réseau : 2+ interfaces</li>
+            </ul>
+          </div>
+          <div class="capture-item">
+            <h4><i class="fas fa-server"></i> Virtualisation</h4>
+            <ul style="text-align: left; margin-top: 0.5rem;">
+              <li style="color: var(--text-medium);">VMware ESXi / vSphere</li>
+              <li style="color: var(--text-medium);">Proxmox VE</li>
+              <li style="color: var(--text-medium);">Bare-metal (recommandé)</li>
+            </ul>
+          </div>
+        </div>
+        
+        <div class="card card-highlight fade-in">
+          <h3><i class="fas fa-sitemap"></i>Installation EVE-NG Community</h3>
+          
+          <img src="images/Capture-Installation-EVE-NG-Community.jpg" 
+               alt="Installation EVE-NG Community"
+               class="clickable-image"
+               onclick="openImageModal('images/Capture-Installation-EVE-NG-Community.jpg', 'Installation EVE-NG', 'Installation Bare-metal sur Ubuntu Server')">
+          
+          <p style="color: var(--muted); font-size: 0.9rem; text-align: center;">
+            Figure 1 : Installation Bare-metal sur Ubuntu Server
+          </p>
+        </div>
+      </div>
+      
+      <div class="card card-highlight fade-in">
+        <h3><i class="fas fa-sliders-h"></i> 2.2 Déploiement et configuration</h3>
+        
+        <div class="code-block">
+          <code>
+# Téléchargement et installation<br>
+wget -O - https://www.eve-ng.net/keys/eve-ng-apt-key.gpg | apt-key add -<br>
+echo "deb https://www.eve-ng.net/repo debian main" > /etc/apt/sources.list.d/eve-ng.list<br>
+apt update<br>
+apt install eve-ng<br><br>
+# Configuration réseau<br>
+nano /etc/network/interfaces<br>
+# Ajouter bridges : br0 (management), br1 (LAN), br2 (WAN)<br><br>
+# Accès Web<br>
+https://[IP_EVE-NG]
+          </code>
+        </div>
+        
+        <div class="image-placeholder">
+          <img src="images/Connexion.png" 
+               alt="Interface Web EVE-NG" 
+               class="placeholder-image"
+               onclick="openImageModal('images/placeholder.jpg', 'Interface Web EVE-NG', 'Dashboard principal avec topologies et nœuds')">
+          <p>Capture – Interface Web EVE-NG</p>
+          <small>Dashboard principal interface de connexion</small>
+        </div>
+        
+        <div class="capture-grid" style="margin-top: 1.5rem;">
+          <div class="image-placeholder">
+            <img src="images/Reseaux.png" 
+                 alt="Configuration des bridges réseau" 
+                 class="placeholder-image"
+                 onclick="openImageModal('images/placeholder.jpg', 'Configuration bridges', 'Fichier /etc/network/interfaces avec bridges')">
+            <p>Capture – Configuration des bridges réseau</p>
+            <small>Fichier /etc/network/interfaces avec bridges</small>
+          </div>
+          <div class="image-placeholder">
+            <img src="images/ishare2.png" 
+                 alt="Gestion des images EVE-NG" 
+                 class="placeholder-image"
+                 onclick="openImageModal('images/placeholder.jpg', 'Gestion images', 'Upload d\'images IOS/IOS-XE/IOS-XR')">
+            <p>Capture – Gestion des images EVE-NG</p>
+            <small>Upload d'images IOS/IOS-XE/IOS-XR</small>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- NOUVELLE SLIDE: FONCTIONNEMENT DÉTAILLÉ EVE-NG -->
+    <section class="slide content-slide">
+      <h2><i class="fas fa-microscope"></i> 1.5 Fonctionnement détaillé d'EVE-NG</h2>
+      
+      <div class="card fade-in">
+        <h3><i class="fas fa-code-branch"></i> Flux de fonctionnement complet</h3>
+        
+        <div class="mermaid-container">
+          <div class="mermaid">
+            sequenceDiagram
+              participant U as Utilisateur
+              participant W as Interface Web
+              participant DB as Base MySQL
+              participant K as Hyperviseur KVM
+              participant Q as QEMU
+              participant B as Bridge Linux
+              participant V as VM/Équipement
+              
+              Note over U,W: Phase 1: Création de topologie
+              U->>W: Crée une nouvelle topologie
+              W->>DB: Stocke la configuration
+              DB-->>W: Confirmation
+              W-->>U: Topologie créée
+              
+              Note over U,W: Phase 2: Démarrage des nœuds
+              U->>W: Clique sur "Start Node"
+              W->>K: Envoie commande de démarrage
+              K->>Q: Lance QEMU avec image
+              Q->>V: Crée la machine virtuelle
+              V->>B: Connecte interfaces réseau
+              B-->>V: Attribution adresse réseau
+              V-->>Q: VM opérationnelle
+              Q-->>K: Confirmation
+              K-->>W: Nœud démarré
+              W-->>U: Accès console disponible
+              
+              Note over U,V: Phase 3: Interaction
+              U->>W: Accès console
+              W->>V: Connexion Telnet/SSH (port 200X)
+              V-->>W: Prompt de commande
+              W-->>U: Affichage console
+              
+              Note over V,B: Phase 4: Communication réseau
+              V->>B: Envoie paquet réseau
+              B->>OtherV: Route vers autre VM
+              OtherV-->>B: Réponse
+              B-->>V: Réception paquet
+              
+              Note over U,W: Phase 5: Arrêt et sauvegarde
+              U->>W: Clique sur "Stop"
+              W->>K: Envoie commande d'arrêt
+              K->>Q: Arrête QEMU
+              Q->>V: Sauvegarde état VM
+              V-->>Q: État sauvegardé
+              Q-->>K: Confirmation arrêt
+              K-->>W: Nœud arrêté
+              W-->>U: Confirmation
+          </div>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 2 : Séquence de fonctionnement d'EVE-NG</p>
+        </div>
+        
+        <div class="info-box">
+          <h4><i class="fas fa-tasks"></i> Rôles des composants</h4>
+          <ul>
+            <li style="color: var(--text-medium);">
+              <strong style="color: var(--text-dark);">Interface Web (Apache/PHP) :</strong> Orchestrateur principal, génère les fichiers de configuration XML pour KVM
+            </li>
+            <li style="color: var(--text-medium);">
+              <strong style="color: var(--text-dark);">MySQL :</strong> Stocke toutes les configurations, topologies, utilisateurs et permissions
+            </li>
+            <li style="color: var(--text-medium);">
+              <strong style="color: var(--text-dark);">KVM :</strong> Gère le cycle de vie des VMs (start/stop/suspend/snapshot)
+            </li>
+            <li style="color: var(--text-medium);">
+              <strong style="color: var(--text-dark);">QEMU :</strong> Émule le matériel spécifique pour chaque type d'équipement
+            </li>
+            <li style="color: var(--text-medium);">
+              <strong style="color: var(--text-dark);">Bridges Linux :</strong> Créent un réseau virtuel isolé avec possibilité de connexion au réseau physique
+            </li>
+          </ul>
+        </div>
+        
+        <div class="image-placeholder">
+          <img src="images/placeholder.jpg" 
+               alt="Logs de fonctionnement EVE-NG" 
+               class="placeholder-image"
+               onclick="openImageModal('images/placeholder.jpg', 'Logs EVE-NG', '/var/log/nginx/access.log et /opt/unetlab/logs/')">
+          <p>Capture – Logs de fonctionnement EVE-NG</p>
+          <small>/var/log/nginx/access.log et /opt/unetlab/logs/</small>
+        </div>
+      </div>
+      
+      <div class="card card-highlight fade-in">
+        <h3><i class="fas fa-hdd"></i> Structure des répertoires EVE-NG</h3>
+        
+        <div class="code-block">
+          <code>
+/opt/unetlab/                    # Installation principale<br>
+├── addons/                      # Images des équipements<br>
+│   ├── qemu/                    # Images QEMU<br>
+│   │   ├── linux-ubuntu-22.04/  # Ubuntu Server<br>
+│   │   ├── cisco-iou-l3/        # Routeurs Cisco IOU<br>
+│   │   └── fortigate-7.0/       # FortiGate VM<br>
+│   └── dynamips/                # Images Dynamips (ancien)<br>
+├── html/                        # Interface web<br>
+├── tmp/                         # Labs en cours d'exécution<br>
+│   └── 0/                       # ID utilisateur<br>
+│       └── lab-unique-id/       # Lab spécifique<br>
+│           ├── __lab_files/     # Fichiers de configuration<br>
+│           └── __virtmem/       # Mémoire des VMs<br>
+├── logs/                        # Logs d'activité<br>
+└── scripts/                     # Scripts système
+          </code>
+        </div>
+        
+        <p style="color: var(--text-medium); margin-top: 1rem;">
+          <i class="fas fa-lightbulb" style="color: var(--warning);"></i> Chaque lab est isolé dans son propre répertoire avec ses fichiers de configuration et états de machines.
+        </p>
+      </div>
+    </section>
+    
+    <!-- SLIDE 6: RÉSEAU ET ROUTAGE -->
+    <section class="slide content-slide">
+      <h2><i class="fas fa-route"></i> 3. Réseau et routage dynamique avec FRR</h2>
+      
+      <div class="card fade-in">
+        <h3><i class="fas fa-ethernet"></i> 3.1 Configuration des interfaces réseau</h3>
+        <p style="color: var(--text-medium);">Dans EVE-NG, chaque équipement peut être connecté à différents réseaux :</p>
+        
+        <ul>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Clouds</strong> : Connexion au réseau physique</li>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Bridges</strong> : Réseaux virtuels internes (VLANs)</li>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">MGMT</strong> : Réseau de management dédié</li>
+        </ul>
+        
+        <div class="image-placeholder">
+          <img src="images/equipements.png" 
+               alt="Topologie réseau dans EVE-NG" 
+               class="placeholder-image"
+               onclick="openImageModal('images/placeholder.jpg', 'Topologie réseau', 'Schéma montrant les interconnexions entre équipements')">
+          <p>Capture – Topologie réseau dans EVE-NG</p>
+          <small>Schéma montrant les interconnexions entre équipements</small>
+        </div>
+      </div>
+      
+      <div class="card card-highlight fade-in">
+        <h3><i class="fas fa-exchange-alt"></i> 3.2 Routage FRR (Free Range Routing)</h3>
+        <p style="color: var(--text-medium);">FRR est une suite de routage open-source intégrée dans EVE-NG :</p>
+        
+        <div class="capture-grid">
+          <div class="capture-item">
+            <h4><i class="fas fa-sync-alt"></i> OSPF</h4>
+            <p style="color: var(--text-medium);">Routage interne (Area 0, redistribution)</p>
+            <div class="code-block" style="margin-top: 0.5rem; font-size: 0.8rem;">
+              <code>
+router ospf<br>
+ network 10.0.0.0/8 area 0<br>
+ redistribute connected
+              </code>
+            </div>
+          </div>
+          <div class="capture-item">
+            <h4><i class="fas fa-globe"></i> BGP</h4>
+            <p style="color: var(--text-medium);">Routage externe (AS, neighbors, policies)</p>
+            <div class="code-block" style="margin-top: 0.5rem; font-size: 0.8rem;">
+              <code>
+router bgp 65001<br>
+ neighbor 10.0.0.2 remote-as 65002<br>
+ network 192.168.1.0/24
+              </code>
+            </div>
+          </div>
+        </div>
+        
+        <div class="image-placeholder">
+          <img src="images/Configuration-frr.png" 
+               alt="Configuration FRR complète" 
+               class="placeholder-image"
+               onclick="openImageModal('images/placeholder.jpg', 'Configuration FRR', 'Fichier /etc/frr/frr.conf avec OSPF et BGP')">
+          <p>Capture – Configuration FRR complète</p>
+          <small>Fichier /etc/frr/frr.conf avec OSPF et BGP</small>
+        </div>
+      </div>
+    </section>
+    
+    <!-- SLIDE 7: STACK ELK -->
+    <section class="slide content-slide">
+      <h2><i class="fas fa-chart-line"></i> 4. Stack ELK : Supervision & Cybersécurité</h2>
+      
+      <div class="card fade-in">
+        <h3><i class="fas fa-layer-group"></i> 4.1 Présentation du Stack ELK</h3>
+        <p style="color: var(--text-medium);">Le Stack ELK est une solution <strong style="color: var(--text-dark);">open-source</strong> de collecte, d'indexation et de visualisation des logs. Il constitue la base de nombreux SIEM modernes.</p>
+        
+        <div class="capture-grid">
+          <div class="capture-item" style="background: rgba(56, 189, 248, 0.05);">
+            <h4 style="color: var(--primary);">Elasticsearch</h4>
+            <p style="color: var(--text-medium);">Moteur de recherche et d'indexation</p>
+          </div>
+          <div class="capture-item" style="background: rgba(34, 197, 94, 0.05);">
+            <h4 style="color: var(--accent);">Logstash</h4>
+            <p style="color: var(--text-medium);">Traitement et transformation des logs</p>
+          </div>
+          <div class="capture-item" style="background: rgba(245, 158, 11, 0.05);">
+            <h4 style="color: var(--warning);">Kibana</h4>
+            <p style="color: var(--text-medium);">Visualisation et analyse</p>
+          </div>
+        </div>
+        
+        <p style="margin-top: 1rem; color: var(--text-medium);"><i class="fas fa-lightbulb" style="color: var(--warning);"></i> Dans notre labo, nous utilisons <strong style="color: var(--text-dark);">Filebeat</strong> à la place de Logstash pour un agent plus léger.</p>
+        
+        <div class="info-box" style="margin-top: 1.5rem;">
+          <h4><i class="fas fa-info-circle"></i> Informations clés Elastic Stack</h4>
+          <p style="color: var(--text-medium);">
+            <strong style="color: var(--text-dark);">Éditeur :</strong> Elastic N.V. (anciennement Elasticsearch BV)<br>
+            <strong style="color: var(--text-dark);">Licence :</strong> Elastic License (source disponible) + SSPL<br>
+            <strong style="color: var(--text-dark);">Version actuelle :</strong> 
+            <span class="version-badge elastic-badge">Elasticsearch 8.12</span>
+            <span class="version-badge kibana-badge">Kibana 8.12</span>
+            <span class="version-badge filebeat-badge">Filebeat 8.12</span><br>
+            <strong style="color: var(--text-dark);">Alternatives open-source :</strong> OpenSearch (fork d'Elasticsearch 7.10)
+          </p>
+        </div>
+      </div>
+      
+      <p style="color: var(--text-medium); margin-top: 1rem;">
+        <i class="fas fa-history" style="color: var(--primary);"></i> ELK Stack a été renommé "Elastic Stack" mais conserve l'acronyme populaire.
+      </p>
+    </section>
+    
+    <!-- SLIDE 8: COMPOSANTS ELK DÉTAILLÉS -->
+    <section class="slide content-slide">
+      <h2><i class="fas fa-cube"></i> Composants ELK détaillés</h2>
+      
+      <div class="card fade-in">
+        <h3><i class="fas fa-search"></i> 4.2 Elasticsearch</h3>
+        <p style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Elasticsearch</strong> est un moteur de recherche distribué capable d'indexer des millions d'événements en temps réel.</p>
+        
+        <ul>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Index</strong> : Base de données logique (ex: logs-2024.01)</li>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Shards</strong> : Partitionnement horizontal des données</li>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Replicas</strong> : Copies pour redondance et performance</li>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Cluster</strong> : Ensemble de nœuds (master, data, ingest)</li>
+        </ul>
+        
+        <div class="mermaid-container">
+          <div class="mermaid">
+            graph TB
+              subgraph "Cluster Elasticsearch"
+                M1[Master Node 1]
+                M2[Master Node 2]
+                M3[Master Node 3]
+                
+                D1[Data Node 1]
+                D2[Data Node 2]
+                D3[Data Node 3]
+                
+                I1[Ingest Node 1]
+                I2[Ingest Node 2]
+                
+                M1 <--> M2
+                M2 <--> M3
+                M3 <--> M1
+                
+                D1 <--> D2
+                D2 <--> D3
+                D3 <--> D1
+                
+                I1 --> D1
+                I1 --> D2
+                I2 --> D2
+                I2 --> D3
+              end
+              
+              F[Filebeat Agents] --> I1
+              F --> I2
+              
+              K[Kibana] --> M1
+              K --> M2
+              
+              subgraph "Index: logs-2025.01"
+                Shard1[Shard Primary 1]
+                Shard2[Shard Primary 2]
+                Shard3[Shard Primary 3]
+                Replica1[Replica 1]
+                Replica2[Replica 2]
+                Replica3[Replica 3]
+                
+                Shard1 --> Replica1
+                Shard2 --> Replica2
+                Shard3 --> Replica3
+              end
+              
+              D1 -.-> Shard1
+              D2 -.-> Shard2
+              D3 -.-> Shard3
+              D2 -.-> Replica1
+              D3 -.-> Replica2
+              D1 -.-> Replica3
+              
+              style M1 fill:#e3f2fd,stroke:#1976d2
+              style M2 fill:#e3f2fd,stroke:#1976d2
+              style M3 fill:#e3f2fd,stroke:#1976d2
+              style D1 fill:#e8f5e9,stroke:#388e3c
+              style D2 fill:#e8f5e9,stroke:#388e3c
+              style D3 fill:#e8f5e9,stroke:#388e3c
+              style I1 fill:#fff3e0,stroke:#f57c00
+              style I2 fill:#fff3e0,stroke:#f57c00
+              style F fill:#f3e5f5,stroke:#7b1fa2
+              style K fill:#ffebee,stroke:#d32f2f
+          </div>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 3 : Architecture cluster Elasticsearch</p>
+        </div>
+        
+        <div class="image-placeholder">
+          <img src="images/Capture-Cluster.PNG" 
+               alt="Cluster Elasticsearch" 
+               class="placeholder-image"
+               onclick="openImageModal('images/placeholder.jpg', 'Cluster Elasticsearch', '3 nœuds avec rôles séparés (master, data, ingest)')">
+          <p>Capture – Cluster Elasticsearch</p>
+          <small>3 nœuds avec rôles séparés (master, data, ingest)</small>
+        </div>
+      </div>
+      
+      <div class="card card-highlight fade-in">
+        <h3><i class="fas fa-file-export"></i> 4.3 Filebeat</h3>
+        <p style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Filebeat</strong> est un agent léger installé sur les machines supervisées.</p>
+        
+        <div class="code-block">
+          <code>
+# Configuration filebeat.yml<br>
+filebeat.inputs:<br>
+- type: log<br>
+  enabled: true<br>
+  paths:<br>
+    - /var/log/*.log<br>
+    - /var/log/syslog<br><br>
+output.elasticsearch:<br>
+  hosts: ["10.0.0.10:9200"]<br>
+  username: "elastic"<br>
+  password: "changeme"<br><br>
+setup.kibana:<br>
+  host: "10.0.0.10:5601"
+          </code>
+        </div>
+        
+        <div class="info-box" style="margin-top: 1.5rem;">
+          <h4><i class="fas fa-cogs"></i> Comment fonctionne Filebeat ?</h4>
+          <p style="color: var(--text-medium);">
+            <strong style="color: var(--text-dark);">1. Harvesters (Moissonneurs) :</strong> Lire les fichiers ligne par ligne<br>
+            <strong style="color: var(--text-dark);">2. Registry (Registre) :</strong> Suivre la position de lecture dans chaque fichier<br>
+            <strong style="color: var(--text-dark);">3. Spooler (Tampon) :</strong> Agrège les événements avant envoi<br>
+            <strong style="color: var(--text-dark);">4. Output (Sortie) :</strong> Envoi vers Elasticsearch, Logstash ou Kafka<br>
+            <strong style="color: var(--text-dark);">5. Backpressure :</strong> Gestion de charge pour éviter la saturation
+          </p>
+        </div>
+        
+        <div class="image-placeholder">
+          <img src="images/Capture-Configuration-filebeat.yml-1.PNG" 
+               alt="Configuration filebeat.yml" 
+               class="placeholder-image"
+               onclick="openImageModal('images/placeholder.jpg', 'Configuration Filebeat', 'Fichier de configuration complet avec modules activés')">
+          <p>Capture – Configuration filebeat.yml</p>
+          <small>Fichier de configuration complet avec modules activés</small>
+        </div>
+        
+        <div style="margin-top: 1.5rem;">
+          <h4><i class="fas fa-box-open"></i> Modules Filebeat disponibles</h4>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem;">
+            <span class="badge badge-primary">system</span>
+            <span class="badge badge-primary">auditd</span>
+            <span class="badge badge-primary">cisco</span>
+            <span class="badge badge-primary">fortinet</span>
+            <span class="badge badge-accent">nginx</span>
+            <span class="badge badge-accent">apache</span>
+            <span class="badge badge-accent">mysql</span>
+            <span class="badge badge-warning">suricata</span>
+            <span class="badge badge-warning">zeek</span>
+            <span class="badge badge-warning">osquery</span>
+          </div>
+          <p style="color: var(--text-medium); font-size: 0.9rem; margin-top: 0.5rem;">
+            <i class="fas fa-info-circle" style="color: var(--primary);"></i> Chaque module inclut des pipelines d'ingestion prédéfinis pour parser les logs spécifiques.
+          </p>
+        </div>
+      </div>
+    </section>
+    
+    <!-- SLIDE 9: KIBANA -->
+    <section class="slide content-slide">
+      <h2><i class="fas fa-chart-bar"></i> 4.4 Kibana - Interface de visualisation</h2>
+      
+      <div class="card fade-in">
+        <p style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Kibana</strong> est l'interface graphique du Stack ELK. Elle permet :</p>
+        
+        <div class="capture-grid">
+          <div class="capture-item">
+            <h4><i class="fas fa-tachometer-alt"></i> Tableaux de bord</h4>
+            <p style="color: var(--text-medium);">Widgets personnalisables (graphiques, métriques)</p>
+          </div>
+          <div class="capture-item">
+            <h4><i class="fas fa-search"></i> Recherche avancée</h4>
+            <p style="color: var(--text-medium);">Requêtes KQL (Kibana Query Language)</p>
+          </div>
+          <div class="capture-item">
+            <h4><i class="fas fa-exclamation-triangle"></i> Détection d'anomalies</h4>
+            <p style="color: var(--text-medium);">Machine Learning pour comportements suspects</p>
+          </div>
+          <div class="capture-item">
+            <h4><i class="fas fa-bell"></i> Alertes</h4>
+            <p style="color: var(--text-medium);">Notifications sur seuils ou patterns</p>
+          </div>
+        </div>
+        
+        <div class="mermaid-container" style="margin-top: 1.5rem;">
+          <div class="mermaid">
+            graph LR
+              subgraph "Source de données"
+                ES[Elasticsearch Indices]
+              end
+              
+              subgraph "Kibana - Fonctionnalités"
+                D[Discover<br/>Recherche & Filtrage]
+                V[Visualize<br/>Création graphiques]
+                DB[Dashboards<br/>Tableaux de bord]
+                M[Maps<br/>Cartographie géo]
+                TS[Timeline<br/>Analyse temporelle]
+                ML[Machine Learning<br/>Détection anomalies]
+                A[Alerting<br/>Règles & Notifications]
+                S[Security<br/>SIEM & SOC]
+                O[Observability<br/>APM, Metrics, Logs]
+              end
+              
+              subgraph "Sorties"
+                R[Reports PDF/PNG]
+                N[Notifications<br/>Email, Slack, Webhook]
+                API[API REST]
+              end
+              
+              ES --> D
+              ES --> V
+              ES --> M
+              ES --> TS
+              ES --> ML
+              
+              D --> DB
+              V --> DB
+              M --> DB
+              
+              DB --> R
+              ML --> A
+              A --> N
+              S --> API
+              O --> API
+              
+              style ES fill:#e8f5e9,stroke:#388e3c
+              style D fill:#e3f2fd,stroke:#1976d2
+              style V fill:#fff3e0,stroke:#f57c00
+              style DB fill:#fce4ec,stroke:#c2185b
+              style ML fill:#f3e5f5,stroke:#7b1fa2
+              style A fill:#e8eaf6,stroke:#303f9f
+              style S fill:#ffebee,stroke:#d32f2f
+          </div>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 4 : Écosystème Kibana et ses fonctionnalités</p>
+        </div>
+        
+        <div class="image-placeholder" style="min-height: 300px; margin-top: 1.5rem;">
+          <img src="images/Capture-Dashboard-SOC-en-temps-réel.PNG" 
+               alt="Dashboard sécurité Kibana" 
+               class="placeholder-image"
+               onclick="openImageModal('images/placeholder.jpg', 'Dashboard sécurité Kibana', 'Vue SOC avec cartes de flux, événements, top sources/destinations')">
+          <p>Capture – Dashboard sécurité Kibana</p>
+          <small>Vue SOC avec cartes de flux, événements, top sources/destinations</small>
+        </div>
+        
+        <div class="capture-grid" style="margin-top: 1.5rem;">
+          <div class="image-placeholder">
+            <img src="images/Capture-Kibana-Maps.PNG" 
+                 alt="Kibana Maps" 
+                 class="placeholder-image"
+                 onclick="openImageModal('images/placeholder.jpg', 'Kibana Maps', 'Visualisation géographique des événements')">
+            <p>Capture – Kibana Maps</p>
+            <small>Visualisation géographique des événements</small>
+          </div>
+          <div class="image-placeholder">
+            <img src="images/Capture-Machine-Learning-Kibana.PNG" 
+                 alt="Machine Learning Kibana" 
+                 class="placeholder-image"
+                 onclick="openImageModal('images/placeholder.jpg', 'Machine Learning Kibana', 'Détection d\'anomalies dans les logs')">
+            <p>Capture – Machine Learning Kibana</p>
+            <small>Détection d'anomalies dans les logs</small>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- NOUVELLE SLIDE: FONCTIONNEMENT DÉTAILLÉ ELK STACK -->
+    <section class="slide content-slide">
+      <h2><i class="fas fa-project-diagram"></i> 4.5 Fonctionnement détaillé du Stack ELK</h2>
+      
+      <div class="card fade-in">
+        <h3><i class="fas fa-exchange-alt"></i> Flux de données complet</h3>
+        
+        <div class="mermaid-container">
+          <div class="mermaid">
+            sequenceDiagram
+              participant App as Application/Serveur
+              participant FB as Filebeat
+              participant ES as Elasticsearch
+              participant KB as Kibana
+              participant User as Analyste SOC
+              
+              Note over App,FB: Phase 1: Génération de logs
+              App->>App: Écrit dans /var/log/app.log
+              
+              Note over FB,ES: Phase 2: Collecte avec Filebeat
+              FB->>App: Lit le fichier log (harvester)
+              App-->>FB: Nouvelles lignes de log
+              FB->>FB: Parse avec module approprié
+              FB->>FB: Enrichit (hostname, timestamp, geoIP)
+              FB->>ES: Envoie batch d'événements via HTTP/JSON
+              
+              Note over ES,ES: Phase 3: Indexation Elasticsearch
+              ES->>ES: Reçoit événements sur endpoint _bulk
+              ES->>ES: Applique pipeline d'ingestion
+              ES->>ES: Crée/mise à jour mapping des champs
+              ES->>ES: Indexe dans shard approprié
+              ES->>ES: Crée réplicas selon configuration
+              ES-->>FB: Accusé réception (200 OK)
+              
+              Note over KB,User: Phase 4: Visualisation Kibana
+              User->>KB: Accède à https://kibana:5601
+              KB->>ES: Requête données via API REST
+              ES-->>KB: Résultats de recherche/agrégation
+              KB->>KB: Transforme en visualisations
+              KB-->>User: Affiche dashboard interactif
+              
+              Note over User,User: Phase 5: Analyse & Action
+              User->>KB: Crée requête KQL pour investigation
+              User->>KB: Configure règle d'alerte
+              User->>KB: Génère rapport PDF
+              
+              Note over KB,ES: Phase 6: Maintenance & Monitoring
+              KB->>ES: Vérifie santé cluster (_cluster/health)
+              ES-->>KB: Statut green/yellow/red
+              KB->>ES: Gestion des index (_ilm/policy)
+              ES-->>KB: Politiques appliquées
+          </div>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 5 : Flux complet de traitement des logs dans ELK Stack</p>
+        </div>
+        
+        <div class="info-box">
+          <h4><i class="fas fa-bolt"></i> Performance et échelle</h4>
+          <p style="color: var(--text-medium);">
+            <strong style="color: var(--text-dark);">Débit :</strong> Elasticsearch peut indexer jusqu'à 100,000+ événements/seconde sur un cluster moyen<br>
+            <strong style="color: var(--text-dark);">Latence :</strong> Moins de 1 seconde entre génération du log et disponibilité dans Kibana<br>
+            <strong style="color: var(--text-dark);">Stockage :</strong> Compression via algorithmes LZ4 et DEFLATE (réduction 70-90%)<br>
+            <strong style="color: var(--text-dark);">Rétention :</strong> Gestion automatique via ILM (Index Lifecycle Management)
+          </p>
+        </div>
+        
+        <div class="image-placeholder">
+          <img src="images/placeholder.jpg" 
+               alt="Monitoring performance ELK" 
+               class="placeholder-image"
+               onclick="openImageModal('images/placeholder.jpg', 'Monitoring ELK', 'Stack Monitoring dans Kibana : santé cluster, débit indexation, latence')">
+          <p>Capture – Monitoring performance ELK</p>
+          <small>Stack Monitoring dans Kibana : santé cluster, débit indexation, latence</small>
+        </div>
+      </div>
+      
+      <div class="card card-highlight fade-in">
+        <h3><i class="fas fa-database"></i> Structure des données Elasticsearch</h3>
+        
+        <div class="code-block">
+          <code>
+# Document JSON typique dans Elasticsearch<br>
+{<br>
+  "@timestamp": "2025-01-15T10:30:45.123Z",<br>
+  "message": "Failed password for invalid user admin from 192.168.1.100",<br>
+  "host": {<br>
+    "name": "webserver-01",<br>
+    "ip": "10.0.1.10"<br>
+  },<br>
+  "source": {<br>
+    "ip": "192.168.1.100",<br>
+    "port": 54322<br>
+  },<br>
+  "event": {<br>
+    "module": "system",<br>
+    "dataset": "system.auth",<br>
+    "severity": 3,<br>
+    "action": "user_login"<br>
+  },<br>
+  "tags": ["security", "authentication_failed", "brute_force"]<br>
+}<br><br>
+# Mapping du champ "source.ip"<br>
+"source.ip": {<br>
+  "type": "ip",<br>
+  "fields": {<br>
+    "keyword": { "type": "keyword", "ignore_above": 256 }<br>
+  }<br>
+}
+          </code>
+        </div>
+        
+        <p style="color: var(--text-medium); margin-top: 1rem;">
+          <i class="fas fa-lightbulb" style="color: var(--warning);"></i> Le mapping définit le type de chaque champ (text, keyword, date, ip, geo_point) et comment il est indexé pour la recherche.
+        </p>
+      </div>
+    </section>
+    
+    <!-- SLIDE 10: DOCKER -->
+    <section class="slide content-slide">
+      <h2><i class="fab fa-docker"></i> 5. Déploiement ELK avec Docker</h2>
+      
+      <div class="card fade-in">
+        <p style="color: var(--text-medium);">Docker permet un déploiement rapide, isolé et reproductible d'Elasticsearch, Filebeat et Kibana.</p>
+        
+        <div class="code-block">
+          <code>
+# docker-compose.yml<br>
+version: '3.8'<br>
+services:<br>
+  elasticsearch:<br>
+    image: elasticsearch:8.12.0<br>
+    container_name: elasticsearch<br>
+    environment:<br>
+      - discovery.type=single-node<br>
+      - ES_JAVA_OPTS=-Xms2g -Xmx2g<br>
+      - xpack.security.enabled=false<br>
+    ports:<br>
+      - "9200:9200"<br>
+    volumes:<br>
+      - es_data:/usr/share/elasticsearch/data<br><br>
+  kibana:<br>
+    image: kibana:8.12.0<br>
+    container_name: kibana<br>
+    ports:<br>
+      - "5601:5601"<br>
+    depends_on:<br>
+      - elasticsearch<br><br>
+volumes:<br>
+  es_data:<br>
+    driver: local
+          </code>
+        </div>
+        
+        <div class="image-placeholder">
+          <img src="images/Capture-Conteneurs.png" 
+               alt="Conteneurs ELK en fonctionnement" 
+               class="placeholder-image"
+               onclick="openImageModal('images/placeholder.jpg', 'Conteneurs ELK', 'Output de \'docker ps\' montrant les 3 conteneurs')">
+          <p>Capture – Conteneurs ELK en fonctionnement</p>
+          <small>Output de 'docker ps' montrant les 3 conteneurs</small>
+        </div>
+      </div>
+    </section>
+    
+    <!-- SLIDE 11: ANSIBLE -->
+    <section class="slide content-slide">
+      <h2><i class="fas fa-robot"></i> 6. Automatisation avec Ansible</h2>
+      
+      <div class="card fade-in">
+        <p style="color: var(--text-medium);">Ansible permet l'installation et configuration automatique du stack ELK et des machines du laboratoire.</p>
+        
+        <div class="code-block">
+          <code>
+# playbook-elk.yml<br>
+- name: Déployer ELK Stack<br>
+  hosts: elk_servers<br>
+  become: yes<br>
+  tasks:<br>
+    - name: Installer Docker<br>
+      apt:<br>
+        name: docker.io<br>
+        state: present<br><br>
+    - name: Installer Docker Compose<br>
+      get_url:<br>
+        url: https://github.com/docker/compose/releases/download/v2.23.0/docker-compose-linux-x86_64<br>
+        dest: /usr/local/bin/docker-compose<br>
+        mode: '0755'<br><br>
+    - name: Déployer ELK avec Docker Compose<br>
+      copy:<br>
+        src: docker-compose.yml<br>
+        dest: /opt/elk/<br>
+      notify: Start ELK services<br><br>
+  handlers:<br>
+    - name: Start ELK services<br>
+      command: docker-compose up -d<br>
+      args:<br>
+        chdir: /opt/elk
+          </code>
+        </div>
+        
+        <div class="image-placeholder">
+          <img src="images/placeholder.jpg" 
+               alt="Exécution du Playbook Ansible" 
+               class="placeholder-image"
+               onclick="openImageModal('images/placeholder.jpg', 'Playbook Ansible', 'Output montrant les tâches réussies')">
+          <p>Capture – Exécution du Playbook Ansible</p>
+          <small>Output montrant les tâches réussies</small>
+        </div>
+      </div>
+    </section>
+    
+    <!-- SLIDE 12: INTÉGRATION -->
+    <section class="slide content-slide">
+      <h2><i class="fas fa-puzzle-piece"></i> 7. Intégration EVE-NG & ELK</h2>
+      
+      <div class="card fade-in">
+        <p style="color: var(--text-medium);">L'intégration d'EVE-NG avec le Stack ELK permet de superviser en temps réel l'ensemble des machines du laboratoire.</p>
+        
+        <div style="text-align: center; margin: 2rem 0;">
+          <div style="display: inline-block; padding: 1rem 2rem; background: var(--card-bg-light); border-radius: 8px; margin: 0.5rem; border: 1px solid var(--border-light);">
+            <p style="color: var(--text-dark); font-weight: 600;">EVE-NG</p>
+            <p><i class="fas fa-arrow-down" style="color: var(--primary);"></i></p>
+            <p style="color: var(--text-medium);">Génère logs systèmes et réseau</p>
+          </div>
+          
+          <div style="display: inline-block; padding: 1rem 2rem; background: var(--card-bg-light); border-radius: 8px; margin: 0.5rem; border: 1px solid var(--border-light);">
+            <p style="color: var(--text-dark); font-weight: 600;">Filebeat</p>
+            <p><i class="fas fa-arrow-down" style="color: var(--primary);"></i></p>
+            <p style="color: var(--text-medium);">Collecte et envoie vers Elasticsearch</p>
+          </div>
+          
+          <div style="display: inline-block; padding: 1rem 2rem; background: var(--card-bg-light); border-radius: 8px; margin: 0.5rem; border: 1px solid var(--border-light);">
+            <p style="color: var(--text-dark); font-weight: 600;">Elasticsearch</p>
+            <p><i class="fas fa-arrow-down" style="color: var(--primary);"></i></p>
+            <p style="color: var(--text-medium);">Indexe et stocke les logs</p>
+          </div>
+          
+          <div style="display: inline-block; padding: 1rem 2rem; background: var(--card-bg-light); border-radius: 8px; margin: 0.5rem; border: 1px solid var(--border-light);">
+            <p style="color: var(--text-dark); font-weight: 600;">Kibana</p>
+            <p><i class="fas fa-chart-line" style="color: var(--primary);"></i></p>
+            <p style="color: var(--text-medium);">Analyse et visualisation</p>
+          </div>
+        </div>
+        
+        <div class="mermaid-container">
+          <div class="mermaid">
+            graph TB
+              subgraph "Environnement EVE-NG"
+                R1[Routeur Cisco]
+                R2[Routeur Juniper]
+                FW[Pare-feu FortiGate]
+                S1[Serveur Linux]
+                S2[Serveur Windows]
+                A[Attaquant Kali Linux]
+              end
+              
+              subgraph "Collecte Logs"
+                FB1[Filebeat<br/>sur S1]
+                FB2[Filebeat<br/>sur S2]
+                FB3[Filebeat<br/>sur R1/R2/FW]
+              end
+              
+              subgraph "Stack ELK"
+                ES[Elasticsearch Cluster]
+                KB[Kibana Dashboard]
+              end
+              
+              subgraph "Analyste SOC"
+                SOC[Analyste Sécurité]
+              end
+              
+              R1 -->|Logs syslog| FB3
+              R2 -->|Logs syslog| FB3
+              FW -->|Logs sécurité| FB3
+              S1 -->|/var/log/*| FB1
+              S2 -->|Event Logs| FB2
+              A -->|Attaques| S1
+              A -->|Attaques| S2
+              
+              FB1 -->|Batch JSON| ES
+              FB2 -->|Batch JSON| ES
+              FB3 -->|Batch JSON| ES
+              
+              ES -->|API REST| KB
+              KB -->|Visualisation| SOC
+              SOC -->|Investigation| KB
+              KB -->|Alertes| SOC
+              
+              style R1 fill:#fff3e0,stroke:#f59e0b
+              style R2 fill:#fff3e0,stroke:#f59e0b
+              style FW fill:#ffebee,stroke:#ef4444
+              style S1 fill:#e8f5e9,stroke:#22c55e
+              style S2 fill:#e8f5e9,stroke:#22c55e
+              style A fill:#f3e5f5,stroke:#8b5cf6
+              style FB1 fill:#e0f2fe,stroke:#0ea5e9
+              style FB2 fill:#e0f2fe,stroke:#0ea5e9
+              style FB3 fill:#e0f2fe,stroke:#0ea5e9
+              style ES fill:#fef3c7,stroke:#f59e0b
+              style KB fill:#fce7f3,stroke:#db2777
+              style SOC fill:#dbeafe,stroke:#3b82f6
+          </div>
+          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 6 : Intégration complète EVE-NG + ELK Stack</p>
+        </div>
+        
+        <div class="image-placeholder" style="min-height: 250px;">
+          <img src="images/Capture-Schéma-global-du-laboratoire.jpg" 
+               alt="Schéma global du laboratoire" 
+               class="placeholder-image"
+               onclick="openImageModal('images/placeholder.jpg', 'Schéma laboratoire', 'Architecture complète montrant tous les composants interconnectés')">
+          <p>Capture – Schéma global du laboratoire</p>
+          <small>Architecture complète montrant tous les composants interconnectés</small>
+        </div>
+      </div>
+    </section>
+    
+    <!-- SLIDE 13: SCÉNARIO SOC -->
+    <section class="slide content-slide">
+      <h2><i class="fas fa-user-secret"></i> 8. Scénario SOC : Détection d'attaque</h2>
+      
+      <div class="card fade-in">
+        <h3><i class="fas fa-play-circle"></i> Simulation d'attaque multi-étapes</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: 1rem; margin: 1.5rem 0;">
+          <div style="display: flex; align-items: center; background: rgba(239, 68, 68, 0.05); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--danger);">
+            <div style="background: var(--danger); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">1</div>
+            <div>
+              <h4 style="color: var(--danger); margin: 0;">Reconnaissance</h4>
+              <p style="color: var(--text-medium);">Scan réseau avec Nmap depuis l'attaquant</p>
+            </div>
+          </div>
+          
+          <div style="display: flex; align-items: center; background: rgba(239, 68, 68, 0.05); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--danger);">
+            <div style="background: var(--danger); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">2</div>
+            <div>
+              <h4 style="color: var(--danger); margin: 0;">Exploitation</h4>
+              <p style="color: var(--text-medium);">Brute force SSH sur un serveur Linux</p>
+            </div>
+          </div>
+          
+          <div style="display: flex; align-items: center; background: rgba(239, 68, 68, 0.05); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--danger);">
+            <div style="background: var(--danger); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">3</div>
+            <div>
+              <h4 style="color: var(--danger); margin: 0;">Mouvement latéral</h4>
+              <p style="color: var(--text-medium);">Déplacement vers d'autres machines du réseau</p>
+            </div>
+          </div>
+          
+          <div style="display: flex; align-items: center; background: rgba(239, 68, 68, 0.05); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--danger);">
+            <div style="background: var(--danger); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">4</div>
+            <div>
+              <h4 style="color: var(--danger); margin: 0;">Exfiltration</h4>
+              <p style="color: var(--text-medium);">Transfert de données sensibles vers l'extérieur</p>
+            </div>
+          </div>
+        </div>
+        
+        <div class="image-placeholder" style="min-height: 250px;">
+          <img src="images/alerts-page-Timeline-attaque-alertes-dans-Kibana.png" 
+               alt="Timeline attaque & alertes dans Kibana" 
+               class="placeholder-image"
+               onclick="openImageModal('images/placeholder.jpg', 'Timeline attaque', 'Visualisation des événements dans le temps avec alertes déclenchées')">
+          <p>Timeline attaque & alertes dans Kibana</p>
+          <small>Visualisation des événements dans le temps avec alertes déclenchées</small>
+        </div>
+        
+        <div class="capture-grid" style="margin-top: 1.5rem;">
+          <div class="image-placeholder">
+            <img src="images/placeholder.jpg" 
+                 alt="Logs Nmap dans Elasticsearch" 
+                 class="placeholder-image"
+                 onclick="openImageModal('images/placeholder.jpg', 'Logs Nmap', 'Requête KQL pour détecter les scans de ports')">
+            <p>Capture – Logs Nmap dans Elasticsearch</p>
+            <small>Requête KQL pour détecter les scans de ports</small>
+          </div>
+          <div class="image-placeholder">
+            <img src="images/placeholder.jpg" 
+                 alt="Tentatives SSH failed" 
+                 class="placeholder-image"
+                 onclick="openImageModal('images/placeholder.jpg', 'Tentatives SSH', 'Graphique des échecs d\'authentification par IP source')">
+            <p>Capture – Tentatives SSH failed</p>
+            <small>Graphique des échecs d'authentification par IP source</small>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- SLIDE 14: DÉMONSTRATION KIBANA -->
+    <section class="slide content-slide">
+      <h2><i class="fas fa-eye"></i> 9. Détection & visualisation dans Kibana</h2>
+      
+      <div class="card fade-in">
+        <h3><i class="fas fa-bell"></i> Alertes configurées</h3>
+        <p style="color: var(--text-medium);">Configuration d'alertes proactives dans Kibana :</p>
+        
+        <div class="capture-grid">
+          <div class="capture-item">
+            <h4><i class="fas fa-shield-alt"></i> Règle 1</h4>
+            <p style="color: var(--text-medium);">Trop de tentatives SSH échouées</p>
+            <p style="color: var(--muted); font-size: 0.9rem;">Seuil: >5/min depuis même IP</p>
+          </div>
+          <div class="capture-item">
+            <h4><i class="fas fa-network-wired"></i> Règle 2</h4>
+            <p style="color: var(--text-medium);">Scan de ports détecté</p>
+            <p style="color: var(--muted); font-size: 0.9rem;">+50 connexions/5min à ports différents</p>
+          </div>
+          <div class="capture-item">
+            <h4><i class="fas fa-database"></i> Règle 3</h4>
+            <p style="color: var(--text-medium);">Exfiltration de données</p>
+            <p style="color: var(--muted); font-size: 0.9rem;">Volume sortant anormal</p>
+          </div>
+          <div class="capture-item">
+            <h4><i class="fas fa-user-check"></i> Règle 4</h4>
+            <p style="color: var(--text-medium);">Connexion hors heures bureau</p>
+            <p style="color: var(--muted); font-size: 0.9rem;">Accès SSH entre 20h-6h</p>
+          </div>
+        </div>
+        
+        <div class="image-placeholder" style="min-height: 300px;">
+          <img src="images/Capture-Dashboard-SOCl.png" 
+               alt="Dashboard SOC en temps réel" 
+               class="placeholder-image"
+               onclick="openImageModal('images/placeholder.jpg', 'Dashboard SOC', 'Kibana montrant les alertes déclenchées pendant l\'attaque')">
+          <p>Capture – Dashboard SOC en temps réel</p>
+          <small>Kibana montrant les alertes déclenchées pendant l'attaque</small>
+        </div>
+        
+        <div class="capture-grid" style="margin-top: 1.5rem;">
+          <div class="image-placeholder">
+            <img src="images/placeholder.jpg" 
+                 alt="Visualisation des logs réseau" 
+                 class="placeholder-image"
+                 onclick="openImageModal('images/placeholder.jpg', 'Visualisation logs réseau', 'Top protocols, top talkers, flux par heure')">
+            <p>Capture – Visualisation des logs réseau</p>
+            <small>Top protocols, top talkers, flux par heure</small>
+          </div>
+          <div class="image-placeholder">
+            <img src="images/placeholder.jpg" 
+                 alt="Carte géographique des attaques" 
+                 class="placeholder-image"
+                 onclick="openImageModal('images/placeholder.jpg', 'Carte attaques', 'Localisation des IPs sources d\'attaques')">
+            <p>Capture – Carte géographique des attaques</p>
+            <small>Localisation des IPs sources d'attaques</small>
+          </div>
+        </div>
+      </div>
+    </section>
+    
+    <!-- SLIDE 15: CONCLUSION -->
+    <section class="slide content-slide">
+      <h2><i class="fas fa-flag-checkered"></i> Conclusion & Perspectives</h2>
+      
+      <div class="card fade-in">
+        <h3><i class="fas fa-check-circle"></i> Bilan du laboratoire</h3>
+        <p style="color: var(--text-medium);">Ce laboratoire basé sur EVE-NG et le Stack ELK constitue un environnement professionnel complet qui permet de :</p>
+        
+        <div class="capture-grid">
+          <div class="capture-item" style="background: rgba(56, 189, 248, 0.05);">
+            <h4><i class="fas fa-network-wired"></i> Émuler</h4>
+            <p style="color: var(--text-medium);">Infrastructures réseau complexes</p>
+          </div>
+          <div class="capture-item" style="background: rgba(34, 197, 94, 0.05);">
+            <h4><i class="fas fa-eye"></i> Superviser</h4>
+            <p style="color: var(--text-medium);">Logs et métriques en temps réel</p>
+          </div>
+          <div class="capture-item" style="background: rgba(245, 158, 11, 0.05);">
+            <h4><i class="fas fa-shield-alt"></i> Sécuriser</h4>
+            <p style="color: var(--text-medium);">Détecter et répondre aux menaces</p>
+          </div>
+          <div class="capture-item" style="background: rgba(139, 92, 246, 0.05);">
+            <h4><i class="fas fa-graduation-cap"></i> Former</h4>
+            <p style="color: var(--text-medium);">Compétences infrastructure & sécurité</p>
+          </div>
+        </div>
+        
+        <div class="info-box">
+          <h4><i class="fas fa-rocket"></i> Valeur ajoutée professionnelle</h4>
+          <p style="color: var(--text-medium);">Ce projet démontre des compétences concrètes en <strong style="color: var(--text-dark);">infrastructure, virtualisation, automatisation et cybersécurité</strong>, alignées sur les exigences réelles des entreprises et des centres opérationnels de sécurité (SOC).</p>
+        </div>
+      </div>
+      
+      <div class="card card-highlight fade-in" style="margin-top: 2rem;">
+        <h3><i class="fas fa-road"></i> Perspectives d'évolution</h3>
+        <ul>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Intégration SOAR</strong> : TheHive/Cortex pour automatisation de réponse</li>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Cloud hybride</strong> : Extension vers AWS/Azure avec VPN Site-to-Site</li>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">EDR avancé</strong> : Wazuh/Osquery pour monitoring endpoint</li>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Conformité</strong> : Dashboards RGPD, ISO 27001, NIST CSF</li>
+          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Orchestration</strong> : Migration vers Kubernetes (Elastic Cloud on Kubernetes)</li>
+        </ul>
+        
+        <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-light);">
+          <h3 style="color: var(--primary);">Merci pour votre attention</h3>
+        </div>
+      </div>
+    </section>
+    
+  </div>
+  
+  <!-- FLÈCHES DE NAVIGATION -->
+  <div class="nav-arrows">
+    <button class="arrow left-arrow" onclick="prevSlide()">
+      <i class="fas fa-chevron-left"></i>
+    </button>
+    <button class="arrow right-arrow" onclick="nextSlide()">
+      <i class="fas fa-chevron-right"></i>
+    </button>
+  </div>
+  
+  <!-- INDICATEURS DE SLIDE -->
+  <div class="slide-indicators" id="slideIndicators"></div>
+  
+</div>
+
+<footer>
+  <div>
+    <p>EVE-NG & Stack ELK – Présentation technique complète | Laboratoire d'Infrastructure Sécurisée</p>
+    <p style="font-size: 0.8rem; margin-top: 0.5rem;">
+      <i class="fas fa-keyboard"></i> Navigation : Flèches ← → • Espace • Touches 1-9 • Swipe mobile
+    </p>
+  </div>
+</footer>
+
+<!-- MODAL DE ZOOM POUR IMAGES -->
+<div class="image-modal" id="imageModal">
+  <button class="image-modal-close" onclick="closeImageModal()">
+    <i class="fas fa-times"></i>
+  </button>
+  <img class="image-modal-content" id="modalImage" alt="Image en grand format">
+  <div class="image-modal-caption" id="modalCaption"></div>
+</div>
+
+<script>
+// Initialisation Mermaid
+mermaid.initialize({
+  startOnLoad: true,
+  theme: 'base',
+  themeVariables: {
+    primaryColor: '#f8fafc',
+    primaryBorderColor: '#e2e8f0',
+    primaryTextColor: '#1e293b',
+    lineColor: '#38bdf8',
+    secondaryColor: '#e0f2fe',
+    tertiaryColor: '#fef3c7'
+  },
+  flowchart: {
+    useMaxWidth: true,
+    htmlLabels: true
+  }
+});
+
+let currentSlide = 0;
+const slidesWrapper = document.getElementById('slidesWrapper');
+const slides = document.querySelectorAll('.slide');
+const totalSlides = slides.length;
+const indicatorsContainer = document.getElementById('slideIndicators');
+const progressBar = document.getElementById('progressBar');
+
+// Fonctions pour le zoom d'images
+function openImageModal(src, alt, caption) {
+  const modal = document.getElementById('imageModal');
+  const modalImage = document.getElementById('modalImage');
+  const modalCaption = document.getElementById('modalCaption');
+  
+  modalImage.src = src;
+  modalImage.alt = alt;
+  modalCaption.textContent = caption || alt;
+  
+  modal.classList.add('active');
+  document.body.style.overflow = 'hidden';
+}
+
+function closeImageModal() {
+  const modal = document.getElementById('imageModal');
+  modal.classList.remove('active');
+  document.body.style.overflow = 'auto';
+}
+
+// Fermer la modal en cliquant à l'extérieur de l'image
+document.getElementById('imageModal').addEventListener('click', function(e) {
+  if (e.target === this) {
+    closeImageModal();
+  }
+});
+
+// Créer les indicateurs
+function createIndicators() {
+  indicatorsContainer.innerHTML = '';
+  for (let i = 0; i < totalSlides; i++) {
+    const indicator = document.createElement('div');
+    indicator.className = 'indicator';
+    if (i === 0) indicator.classList.add('active');
+    indicator.addEventListener('click', () => goToSlide(i));
+    indicatorsContainer.appendChild(indicator);
+  }
+}
+
+// Mettre à jour la progression
+function updateProgress() {
+  const progress = ((currentSlide + 1) / totalSlides) * 100;
+  progressBar.style.width = `${progress}%`;
+}
+
+// Mettre à jour la slide active
+function updateSlide() {
+  // Déplacer le wrapper
+  slidesWrapper.style.transform = `translateX(-${currentSlide * 100}vw)`;
+  
+  // Mettre à jour les indicateurs
+  document.querySelectorAll('.indicator').forEach((ind, index) => {
+    ind.classList.toggle('active', index === currentSlide);
+  });
+  
+  // Mettre à jour la barre de progression
+  updateProgress();
+  
+  // Animation d'entrée pour le contenu
+  const currentSlideElement = slides[currentSlide];
+  const cards = currentSlideElement.querySelectorAll('.card');
+  cards.forEach((card, index) => {
+    card.classList.remove('fade-in');
+    void card.offsetWidth; // Trigger reflow
+    card.classList.add('fade-in');
+    card.style.animationDelay = `${index * 0.1}s`;
+  });
+  
+  // Re-render les diagrammes Mermaid si nécessaire
+  setTimeout(() => {
+    const mermaidDiagrams = currentSlideElement.querySelectorAll('.mermaid');
+    if (mermaidDiagrams.length > 0) {
+      mermaid.contentLoaded();
+    }
+  }, 100);
+}
+
+// Slide suivante
+function nextSlide() {
+  if (currentSlide < totalSlides - 1) {
+    currentSlide++;
+    updateSlide();
+  }
+}
+
+// Slide précédente
+function prevSlide() {
+  if (currentSlide > 0) {
+    currentSlide--;
+    updateSlide();
+  }
+}
+
+// Aller à une slide spécifique
+function goToSlide(index) {
+  if (index >= 0 && index < totalSlides) {
+    currentSlide = index;
+    updateSlide();
+  }
+}
+
+// Navigation clavier
+document.addEventListener('keydown', (e) => {
+  switch(e.key) {
+    case 'ArrowRight':
+    case ' ':
+    case 'PageDown':
+      nextSlide();
+      e.preventDefault();
+      break;
+      
+    case 'ArrowLeft':
+    case 'PageUp':
+      prevSlide();
+      e.preventDefault();
+      break;
+      
+    case 'Home':
+      goToSlide(0);
+      e.preventDefault();
+      break;
+      
+    case 'End':
+      goToSlide(totalSlides - 1);
+      e.preventDefault();
+      break;
+      
+    // Navigation numérique (1-9)
+    case '1': goToSlide(0); break;
+    case '2': goToSlide(1); break;
+    case '3': goToSlide(2); break;
+    case '4': goToSlide(3); break;
+    case '5': goToSlide(4); break;
+    case '6': goToSlide(5); break;
+    case '7': goToSlide(6); break;
+    case '8': goToSlide(7); break;
+    case '9': goToSlide(8); break;
+  }
+});
+
+// Support tactile pour mobile
+let touchStartX = 0;
+let touchEndX = 0;
+
+slidesWrapper.addEventListener('touchstart', (e) => {
+  touchStartX = e.changedTouches[0].screenX;
+});
+
+slidesWrapper.addEventListener('touchend', (e) => {
+  touchEndX = e.changedTouches[0].screenX;
+  handleSwipe();
+});
+
+function handleSwipe() {
+  const swipeThreshold = 50;
+  const diff = touchStartX - touchEndX;
+  
+  if (Math.abs(diff) > swipeThreshold) {
+    if (diff > 0) {
+      nextSlide();
+    } else {
+      prevSlide();
+    }
+  }
+}
+
+// Plein écran avec F11
+document.addEventListener('keydown', (e) => {
+  if (e.key === 'F11') {
+    e.preventDefault();
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen();
+    } else {
+      document.exitFullscreen();
+    }
+  }
+});
+
+// Ajuster à la taille de la fenêtre
+window.addEventListener('resize', updateSlide);
+
+// Initialiser
+createIndicators();
+updateSlide();
+</script>
+
+</body>
+</html>
