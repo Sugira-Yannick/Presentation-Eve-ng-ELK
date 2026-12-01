@@ -10,20 +10,20 @@
 
 <style>
 :root {
-  --primary: #38bdf8;
-  --accent: #22c55e;
-  --danger: #ef4444;
-  --warning: #f59e0b;
-  --dark-bg: #0f172a;
-  --darker-bg: #020617;
-  --light-bg: #ffffff;
-  --card-bg-light: #f8fafc; /* Fond clair pour les cartes */
-  --card-bg-dark: #1e293b; /* Fond sombre pour certains éléments */
-  --text-dark: #1e293b;
-  --text-medium: #475569;
-  --text-light: #e5e7eb;
-  --muted: #64748b;
-  --border-light: #e2e8f0;
+  --primary:#06b6d4;
+  --accent:#22c55e;
+  --danger:#ef4444;
+  --warning:#eab308;
+  --dark-bg:#0f172a;
+  --darker-bg:#020617;
+  --light-bg:#0d0d1e;
+  --card-bg-light:#0d0d1e; /* Fond clair pour les cartes */
+  --card-bg-dark:#1e293b; /* Fond sombre pour certains éléments */
+  --text-dark:#c8d5e0;
+  --text-medium:#9aa8ba;
+  --text-light:#c8d5e0;
+  --muted:#9aa8ba;
+  --border-light:#0d0d1e;
 }
 
 * { 
@@ -34,8 +34,8 @@
 
 body {
   font-family: 'Inter', sans-serif;
-  background: #ffffff;
-  color: var(--text-dark);
+  background:#0d0d1e;
+  color:var(--text-dark);
   line-height: 1.6;
   height: 100vh;
   overflow: hidden;
@@ -65,7 +65,7 @@ body {
   overflow-y: auto;
   scrollbar-width: thin;
   scrollbar-color: var(--primary) #f1f5f9;
-  background: #ffffff;
+  background:#0d0d1e;
 }
 
 .slide::-webkit-scrollbar {
@@ -73,12 +73,12 @@ body {
 }
 
 .slide::-webkit-scrollbar-track {
-  background: #f1f5f9;
+  background:#0d0d1e;
   border-radius: 4px;
 }
 
 .slide::-webkit-scrollbar-thumb {
-  background: var(--primary);
+  background:rgba(6,182,212,.18);
   border-radius: 4px;
 }
 
@@ -89,11 +89,11 @@ body {
   justify-content: center;
   align-items: center;
   text-align: center;
-  background: #ffffff; /* Fond blanc maintenant */
+  background:#0d0d1e; /* Fond blanc maintenant */
   padding: 2rem;
   position: relative;
   overflow: hidden;
-  color: var(--text-dark); /* Texte foncé sur fond blanc */
+  color:var(--text-dark); /* Texte foncé sur fond blanc */
 }
 
 .header-slide::before {
@@ -103,8 +103,7 @@ body {
   left: 0;
   right: 0;
   bottom: 0;
-  background: 
-    radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.05) 0%, transparent 50%),
+  background:radial-gradient(circle at 20% 80%, rgba(56, 189, 248, 0.05) 0%, transparent 50%),
     radial-gradient(circle at 80% 20%, rgba(34, 197, 94, 0.05) 0%, transparent 50%);
   z-index: 0;
 }
@@ -117,31 +116,31 @@ body {
 
 /* SLIDES DE CONTENU */
 .content-slide {
-  background: #ffffff;
-  color: var(--text-dark);
+  background:#0d0d1e;
+  color:var(--text-dark);
 }
 
 /* TITRES */
 h1 {
   font-size: 3.5rem;
   font-weight: 800;
-  color: var(--primary);
+  color:var(--primary);
   margin-bottom: 1rem;
   line-height: 1.2;
 }
 
 h2 {
   font-size: 2.5rem;
-  color: var(--primary);
+  color:var(--primary);
   margin-bottom: 1.5rem;
   padding-bottom: 0.5rem;
-  border-bottom: 3px solid var(--accent);
+  border-bottom:3px solid var(--accent);
   display: inline-block;
 }
 
 h3 {
   font-size: 1.5rem;
-  color: var(--accent);
+  color:var(--accent);
   margin: 1.5rem 0 1rem;
   display: flex;
   align-items: center;
@@ -154,43 +153,43 @@ h3 i {
 
 h4 {
   font-size: 1.2rem;
-  color: var(--text-medium);
+  color:var(--text-medium);
   margin: 1rem 0 0.5rem;
   font-weight: 600;
 }
 
 /* CARTES - MODIFIÉES POUR FOND CLAIR */
 .card {
-  background: var(--card-bg-light);
+  background:#12122a;
   border-radius: 12px;
   padding: 2rem;
   margin: 1.5rem 0;
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
-  border-left: 4px solid var(--primary);
+  box-shadow:0 4px 20px rgba(0, 0, 0, 0.08);
+  border-left:4px solid var(--primary);
   transition: transform 0.3s, box-shadow 0.3s;
-  color: var(--text-dark); /* Texte foncé dans les cartes */
-  border: 1px solid var(--border-light);
+  color:var(--text-dark); /* Texte foncé dans les cartes */
+  border:1px solid var(--border-light);
 }
 
 .card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.12);
+  box-shadow:0 8px 30px rgba(0, 0, 0, 0.12);
 }
 
 .card-highlight {
-  border-left-color: var(--accent);
-  background: linear-gradient(to right, rgba(34, 197, 94, 0.05), var(--card-bg-light));
+  border-left-color:var(--accent);
+  background:linear-gradient(to right, rgba(34, 197, 94, 0.05), #12122a);
 }
 
 .card-warning {
-  border-left-color: var(--warning);
-  background: linear-gradient(to right, rgba(245, 158, 11, 0.05), var(--card-bg-light));
+  border-left-color:var(--warning);
+  background:linear-gradient(to right, rgba(245, 158, 11, 0.05), #12122a);
 }
 
 .card-dark {
-  background: var(--card-bg-dark);
-  color: var(--text-light);
-  border: 1px solid rgba(56, 189, 248, 0.2);
+  background:#12122a;
+  color:var(--text-light);
+  border:1px solid rgba(56, 189, 248, 0.2);
 }
 
 /* LISTES */
@@ -202,11 +201,11 @@ ul, ol {
 li {
   margin-bottom: 0.5rem;
   padding-left: 0.5rem;
-  color: var(--text-dark); /* Texte foncé dans les listes */
+  color:var(--text-dark); /* Texte foncé dans les listes */
 }
 
 .card-dark li {
-  color: var(--text-light); /* Texte clair dans les cartes sombres */
+  color:var(--text-light); /* Texte clair dans les cartes sombres */
 }
 
 /* PLACEHOLDER POUR CAPTURES - MODIFIÉ POUR LES IMAGES */
@@ -218,12 +217,12 @@ li {
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  color: var(--muted);
+  color:var(--muted);
   font-style: italic;
-  background: rgba(100, 116, 139, 0.05);
+  background:rgba(100, 116, 139, 0.05);
   padding: 1rem;
   text-align: center;
-  border: 1px solid var(--border-light);
+  border:1px solid var(--border-light);
   overflow: hidden;
 }
 
@@ -240,13 +239,13 @@ li {
 
 .image-placeholder .placeholder-image:hover {
   transform: scale(1.02);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  box-shadow:0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 .image-placeholder i {
   font-size: 2.5rem;
   margin-bottom: 1rem;
-  color: var(--primary);
+  color:var(--primary);
 }
 
 /* GRID POUR MULTIPLES CAPTURES */
@@ -258,13 +257,13 @@ li {
 }
 
 .capture-item {
-  border: 1px solid var(--border-light);
+  border:1px solid var(--border-light);
   border-radius: 8px;
   padding: 1rem;
   text-align: center;
-  background: #ffffff;
-  color: var(--text-dark);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  background:#0d0d1e;
+  color:var(--text-dark);
+  box-shadow:0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
 /* BADGES */
@@ -279,21 +278,21 @@ li {
 }
 
 .badge-primary {
-  background: rgba(56, 189, 248, 0.1);
-  color: var(--primary);
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  background:rgba(56, 189, 248, 0.1);
+  color:var(--primary);
+  border:1px solid rgba(56, 189, 248, 0.3);
 }
 
 .badge-accent {
-  background: rgba(34, 197, 94, 0.1);
-  color: var(--accent);
-  border: 1px solid rgba(34, 197, 94, 0.3);
+  background:rgba(34, 197, 94, 0.1);
+  color:var(--accent);
+  border:1px solid rgba(34, 197, 94, 0.3);
 }
 
 .badge-warning {
-  background: rgba(245, 158, 11, 0.1);
-  color: var(--warning);
-  border: 1px solid rgba(245, 158, 11, 0.3);
+  background:rgba(245, 158, 11, 0.1);
+  color:var(--warning);
+  border:1px solid rgba(245, 158, 11, 0.3);
 }
 
 /* NAVIGATION */
@@ -311,9 +310,9 @@ li {
 }
 
 .arrow {
-  background: rgba(255, 255, 255, 0.9);
-  color: var(--primary);
-  border: 2px solid var(--primary);
+  background:#0d0d1e;
+  color:var(--primary);
+  border:2px solid var(--primary);
   width: 60px;
   height: 60px;
   border-radius: 50%;
@@ -325,14 +324,14 @@ li {
   transition: all 0.3s;
   pointer-events: all;
   backdrop-filter: blur(10px);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  box-shadow:0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .arrow:hover {
-  background: var(--primary);
-  color: white;
+  background:rgba(6,182,212,.18);
+  color:white;
   transform: scale(1.1);
-  box-shadow: 0 0 20px rgba(56, 189, 248, 0.5);
+  box-shadow:0 0 20px rgba(56, 189, 248, 0.5);
 }
 
 /* INDICATEURS DE SLIDE */
@@ -344,26 +343,26 @@ li {
   display: flex;
   gap: 0.75rem;
   z-index: 100;
-  background: rgba(255, 255, 255, 0.9);
+  background:#0d0d1e;
   padding: 0.75rem 1.5rem;
   border-radius: 30px;
   backdrop-filter: blur(10px);
-  border: 1px solid var(--border-light);
+  border:1px solid var(--border-light);
 }
 
 .indicator {
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: #cbd5e1;
+  background:#12122a;
   cursor: pointer;
   transition: all 0.3s;
 }
 
 .indicator.active {
-  background: var(--primary);
+  background:rgba(6,182,212,.18);
   transform: scale(1.3);
-  box-shadow: 0 0 10px rgba(56, 189, 248, 0.7);
+  box-shadow:0 0 10px rgba(56, 189, 248, 0.7);
 }
 
 /* PROGRESS BAR */
@@ -372,7 +371,7 @@ li {
   top: 0;
   left: 0;
   height: 4px;
-  background: var(--primary);
+  background:rgba(6,182,212,.18);
   z-index: 101;
   transition: width 0.3s;
 }
@@ -386,11 +385,11 @@ footer {
   text-align: center;
   padding: 1rem;
   font-size: 0.9rem;
-  color: var(--muted);
-  background: rgba(255, 255, 255, 0.9);
+  color:var(--muted);
+  background:#0d0d1e;
   z-index: 99;
   backdrop-filter: blur(10px);
-  border-top: 1px solid var(--border-light);
+  border-top:1px solid var(--border-light);
 }
 
 /* TABLEAU */
@@ -398,45 +397,45 @@ table {
   width: 100%;
   border-collapse: collapse;
   margin: 1.5rem 0;
-  background: #ffffff;
+  background:#0d0d1e;
   border-radius: 8px;
   overflow: hidden;
-  color: var(--text-dark);
-  border: 1px solid var(--border-light);
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  color:var(--text-dark);
+  border:1px solid var(--border-light);
+  box-shadow:0 2px 10px rgba(0, 0, 0, 0.05);
 }
 
 th, td {
   padding: 1rem;
   text-align: left;
-  border-bottom: 1px solid var(--border-light);
+  border-bottom:1px solid var(--border-light);
 }
 
 th {
-  background: rgba(56, 189, 248, 0.05);
-  color: var(--primary);
+  background:rgba(56, 189, 248, 0.05);
+  color:var(--primary);
   font-weight: 600;
 }
 
 tr:hover {
-  background: rgba(56, 189, 248, 0.02);
+  background:rgba(56, 189, 248, 0.02);
 }
 
 /* CODE - Conserve le fond sombre pour le contraste syntaxique */
 .code-block {
-  background: #1a1f2e;
+  background:#1a1f2e;
   border-radius: 8px;
   padding: 1.5rem;
   margin: 1.5rem 0;
   font-family: 'Courier New', monospace;
   overflow-x: auto;
-  border-left: 4px solid var(--accent);
-  color: var(--text-light);
-  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-left:4px solid var(--accent);
+  color:var(--text-light);
+  box-shadow:0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
 .code-block code {
-  color: #7dd3fc;
+  color:#7dd3fc;
   font-size: 0.95rem;
 }
 
@@ -509,36 +508,36 @@ tr:hover {
 
 /* Texte dans les slides de contenu */
 .content-slide p:not(.card p) {
-  color: var(--text-medium);
+  color:var(--text-medium);
   margin-bottom: 1rem;
   line-height: 1.7;
 }
 
 .content-slide ul:not(.card ul) {
-  color: var(--text-medium);
+  color:var(--text-medium);
 }
 
 .content-slide li:not(.card li) {
-  color: var(--text-medium);
+  color:var(--text-medium);
 }
 
 /* Styles spécifiques pour les éléments dans les cartes */
 .card p {
-  color: var(--text-medium);
+  color:var(--text-medium);
   line-height: 1.7;
 }
 
 .card strong {
-  color: var(--text-dark);
+  color:var(--text-dark);
   font-weight: 600;
 }
 
 .card-dark p {
-  color: var(--text-light);
+  color:var(--text-light);
 }
 
 .card-dark strong {
-  color: #ffffff;
+  color:#ffffff;
 }
 
 /* Éléments d'information dans les cartes */
@@ -546,30 +545,30 @@ tr:hover {
   margin-top: 1.5rem;
   padding: 1.5rem;
   border-radius: 8px;
-  background: rgba(56, 189, 248, 0.05);
-  border-left: 4px solid var(--primary);
+  background:rgba(56, 189, 248, 0.05);
+  border-left:4px solid var(--primary);
 }
 
 .warning-box {
   margin-top: 1.5rem;
   padding: 1rem;
   border-radius: 8px;
-  background: rgba(239, 68, 68, 0.05);
-  border-left: 4px solid var(--danger);
-  color: var(--text-dark);
+  background:rgba(239, 68, 68, 0.05);
+  border-left:4px solid var(--danger);
+  color:var(--text-dark);
 }
 
 .warning-box i {
-  color: var(--danger);
+  color:var(--danger);
 }
 
 /* Styles pour les diagrammes Mermaid */
 .mermaid-container {
   margin: 1.5rem 0;
-  background: #ffffff;
+  background:#0d0d1e;
   border-radius: 8px;
   padding: 1.5rem;
-  border: 1px solid var(--border-light);
+  border:1px solid var(--border-light);
   overflow-x: auto;
   text-align: center;
 }
@@ -585,19 +584,19 @@ tr:hover {
   display: inline-flex;
   align-items: center;
   padding: 0.4rem 0.8rem;
-  background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(56, 189, 248, 0.2));
-  border: 1px solid rgba(56, 189, 248, 0.3);
+  background:linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(56, 189, 248, 0.2));
+  border:1px solid rgba(56, 189, 248, 0.3);
   border-radius: 20px;
   font-size: 0.9rem;
   font-weight: 600;
-  color: var(--primary);
+  color:var(--primary);
   margin: 0.2rem 0.5rem 0.2rem 0;
 }
 
 /* Composants ELK spécifiques */
-.elastic-badge { color: #005571; background: rgba(0, 85, 113, 0.1); border-color: rgba(0, 85, 113, 0.3); }
-.filebeat-badge { color: #00A69B; background: rgba(0, 166, 155, 0.1); border-color: rgba(0, 166, 155, 0.3); }
-.kibana-badge { color: #F04E98; background: rgba(240, 78, 152, 0.1); border-color: rgba(240, 78, 152, 0.3); }
+.elastic-badge { color:#06b6d4; background:rgba(0, 85, 113, 0.1); border-color:rgba(0, 85, 113, 0.3); }
+.filebeat-badge { color:#00A69B; background:rgba(0, 166, 155, 0.1); border-color:rgba(0, 166, 155, 0.3); }
+.kibana-badge { color:#F04E98; background:rgba(240, 78, 152, 0.1); border-color:rgba(240, 78, 152, 0.3); }
 
 /* MODAL DE ZOOM POUR IMAGES */
 .image-modal {
@@ -607,7 +606,7 @@ tr:hover {
   left: 0;
   width: 100%;
   height: 100%;
-  background-color: rgba(0, 0, 0, 0.9);
+  background-color:rgba(0, 0, 0, 0.9);
   z-index: 1000;
   cursor: zoom-out;
   align-items: center;
@@ -625,7 +624,7 @@ tr:hover {
   max-height: 90%;
   object-fit: contain;
   border-radius: 8px;
-  box-shadow: 0 10px 50px rgba(0, 0, 0, 0.5);
+  box-shadow:0 10px 50px rgba(0, 0, 0, 0.5);
   transform: scale(0.95);
   opacity: 0;
   transition: transform 0.3s ease-out, opacity 0.3s ease-out;
@@ -642,10 +641,10 @@ tr:hover {
   left: 0;
   right: 0;
   text-align: center;
-  color: white;
+  color:white;
   font-size: 1.1rem;
   padding: 1rem;
-  background: rgba(0, 0, 0, 0.7);
+  background:rgba(0, 0, 0, 0.7);
   backdrop-filter: blur(10px);
 }
 
@@ -653,9 +652,9 @@ tr:hover {
   position: absolute;
   top: 1rem;
   right: 1rem;
-  background: rgba(255, 255, 255, 0.1);
-  color: white;
-  border: none;
+  background:rgba(255, 255, 255, 0.1);
+  color:white;
+  border:none;
   width: 40px;
   height: 40px;
   border-radius: 50%;
@@ -669,7 +668,7 @@ tr:hover {
 }
 
 .image-modal-close:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background:rgba(255, 255, 255, 0.2);
   transform: rotate(90deg);
 }
 
@@ -682,12 +681,12 @@ tr:hover {
   max-height: 400px;
   object-fit: contain;
   border-radius: 8px;
-  border: 1px solid var(--border-light);
+  border:1px solid var(--border-light);
 }
 
 .clickable-image:hover {
   transform: scale(1.02);
-  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  box-shadow:0 8px 25px rgba(0, 0, 0, 0.15);
 }
 
 @keyframes fadeIn {
@@ -703,7 +702,7 @@ tr:hover {
   object-fit: contain;
   border-radius: 8px;
   margin: 1.5rem 0;
-  border: 1px solid var(--border-light);
+  border:1px solid var(--border-light);
 }
 
 /* Images dans les capture-grid */
@@ -722,6 +721,21 @@ tr:hover {
   transform: scale(1.05);
 }
 </style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"><style id="nx-neon">
+/* palette néon : nuit #080812, cadres #0d0d1e/#12122a, turquoise #4af2c8, 8 couleurs de zones */
+:root{--nx-bg:#080812;--nx-panel:#0d0d1e;--nx-panel2:#12122a;--nx-accent:#4af2c8;--nx-violet:#a855f7;--nx-text:#eef4ff;--nx-body:#c8d5e0;--nx-muted:#8899aa;--nx-line:rgba(74,242,200,.16);
+--nx-band:linear-gradient(90deg,#ef4444,#f97316,#eab308,#22c55e,#06b6d4,#4af2c8,#a855f7,#ec4899)}
+html{background:#080812}
+body{background-color:#080812}
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:3px;background:var(--nx-band);z-index:2147483000;pointer-events:none}
+h1,h2{font-family:"Orbitron","JetBrains Mono",ui-monospace,monospace!important;letter-spacing:.02em!important}
+h1{text-shadow:0 0 18px rgba(74,242,200,.25);font-size:clamp(28px,3.4vw,50px)!important;line-height:1.15!important}
+h2{line-height:1.3!important}
+code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!important}
+::selection{background:rgba(74,242,200,.28);color:#fff}
+::-webkit-scrollbar{width:10px;height:10px}::-webkit-scrollbar-track{background:#080812}::-webkit-scrollbar-thumb{background:#12122a;border:1px solid rgba(74,242,200,.25);border-radius:8px}
+
+</style>
 </head>
 
 <body>
@@ -739,21 +753,21 @@ tr:hover {
     <section class="slide header-slide">
       <div class="header-content fade-in">
         <h1><i class="fas fa-server"></i> EVE-NG & Stack ELK</h1>
-        <p style="font-size: 1.5rem; color: var(--accent); margin-bottom: 0.5rem;">
+        <p style="font-size: 1.5rem; color:var(--accent); margin-bottom: 0.5rem;">
           Laboratoire d'Infrastructure Sécurisée & SOC
         </p>
-        <p style="font-size: 1.2rem; color: var(--text-medium); margin-bottom: 2rem;">
+        <p style="font-size: 1.2rem; color:var(--text-medium); margin-bottom: 2rem;">
           Formation Administrateur d'Infrastructure Sécurisée
         </p>
         
-        <div class="card" style="max-width: 600px; margin: 2rem auto; background: var(--card-bg-light);">
+        <div class="card" style="max-width: 600px; margin: 2rem auto; background:#12122a;">
           <p style="text-align: center; margin-bottom: 1rem;">
-            <i class="fas fa-user-graduate" style="color: var(--accent); font-size: 1.5rem;"></i>
+            <i class="fas fa-user-graduate" style="color:var(--accent); font-size: 1.5rem;"></i>
           </p>
-          <p style="color: var(--text-dark);"><strong>Nom :</strong> Sugira</p>
-          <p style="color: var(--text-dark);"><strong>Prénom :</strong> Yannick</p>
-          <p style="color: var(--text-dark);"><strong>Centre de formation :</strong> AFCI</p>
-          <p style="color: var(--text-dark);"><strong>Date :</strong> Janvier 2025</p>
+          <p style="color:var(--text-dark);"><strong>Nom :</strong> Sugira</p>
+          <p style="color:var(--text-dark);"><strong>Prénom :</strong> Yannick</p>
+          <p style="color:var(--text-dark);"><strong>Centre de formation :</strong> AFCI</p>
+          <p style="color:var(--text-dark);"><strong>Date :</strong> Janvier 2025</p>
         </div>
         
       </div>
@@ -764,35 +778,35 @@ tr:hover {
       <h2><i class="fas fa-door-open"></i> Introduction Générale</h2>
       
       <div class="card fade-in">
-        <p style="color: var(--text-medium);">Les infrastructures informatiques modernes sont devenues <strong style="color: var(--text-dark);">hybrides, virtualisées et fortement exposées aux menaces</strong>. L'administrateur d'infrastructure sécurisée doit être capable de :</p>
+        <p style="color:var(--text-medium);">Les infrastructures informatiques modernes sont devenues <strong style="color:var(--text-dark);">hybrides, virtualisées et fortement exposées aux menaces</strong>. L'administrateur d'infrastructure sécurisée doit être capable de :</p>
         
         <ul>
-          <li style="color: var(--text-medium);">
-            <i class="fas fa-pencil-ruler" style="color: var(--accent);"></i> 
-            <strong style="color: var(--text-dark);">Concevoir</strong> des architectures résilientes
+          <li style="color:var(--text-medium);">
+            <i class="fas fa-pencil-ruler" style="color:var(--accent);"></i> 
+            <strong style="color:var(--text-dark);">Concevoir</strong> des architectures résilientes
           </li>
-          <li style="color: var(--text-medium);">
-            <i class="fas fa-vial" style="color: var(--accent);"></i> 
-            <strong style="color: var(--text-dark);">Tester</strong> des configurations en environnement isolé
+          <li style="color:var(--text-medium);">
+            <i class="fas fa-vial" style="color:var(--accent);"></i> 
+            <strong style="color:var(--text-dark);">Tester</strong> des configurations en environnement isolé
           </li>
-          <li style="color: var(--text-medium);">
-            <i class="fas fa-eye" style="color: var(--accent);"></i> 
-            <strong style="color: var(--text-dark);">Superviser</strong> en temps réel les flux et événements
+          <li style="color:var(--text-medium);">
+            <i class="fas fa-eye" style="color:var(--accent);"></i> 
+            <strong style="color:var(--text-dark);">Superviser</strong> en temps réel les flux et événements
           </li>
-          <li style="color: var(--text-medium);">
-            <i class="fas fa-shield-alt" style="color: var(--accent);"></i> 
-            <strong style="color: var(--text-dark);">Sécuriser</strong> contre les menaces internes et externes
+          <li style="color:var(--text-medium);">
+            <i class="fas fa-shield-alt" style="color:var(--accent);"></i> 
+            <strong style="color:var(--text-dark);">Sécuriser</strong> contre les menaces internes et externes
           </li>
         </ul>
         
         <div class="info-box">
           <h4><i class="fas fa-bullseye"></i> Objectif du Laboratoire</h4>
-          <p style="color: var(--text-medium);">Créer un environnement professionnel basé sur <strong style="color: var(--text-dark);">EVE-NG</strong> et le <strong style="color: var(--text-dark);">Stack ELK</strong> permettant de reproduire fidèlement des scénarios d'entreprise, depuis l'émulation réseau jusqu'à la supervision sécurité.</p>
+          <p style="color:var(--text-medium);">Créer un environnement professionnel basé sur <strong style="color:var(--text-dark);">EVE-NG</strong> et le <strong style="color:var(--text-dark);">Stack ELK</strong> permettant de reproduire fidèlement des scénarios d'entreprise, depuis l'émulation réseau jusqu'à la supervision sécurité.</p>
         </div>
       </div>
       
-      <p style="color: var(--text-medium); margin-top: 1rem;">
-        <i class="fas fa-info-circle" style="color: var(--primary);"></i> Ce laboratoire pédagogique permet de développer des compétences opérationnelles dans un environnement contrôlé.
+      <p style="color:var(--text-medium); margin-top: 1rem;">
+        <i class="fas fa-info-circle" style="color:var(--primary);"></i> Ce laboratoire pédagogique permet de développer des compétences opérationnelles dans un environnement contrôlé.
       </p>
     </section>
     
@@ -802,7 +816,7 @@ tr:hover {
       
       <div class="card fade-in">
         <h3><i class="fas fa-desktop"></i> 1.1 Présentation générale</h3>
-        <p style="color: var(--text-medium);"><strong style="color: var(--text-dark);">EVE-NG (Emulated Virtual Environment - Next Generation)</strong> est une plateforme d'émulation réseau professionnelle. Elle permet de créer des topologies complexes intégrant :</p>
+        <p style="color:var(--text-medium);"><strong style="color:var(--text-dark);">EVE-NG (Emulated Virtual Environment - Next Generation)</strong> est une plateforme d'émulation réseau professionnelle. Elle permet de créer des topologies complexes intégrant :</p>
         
         <div class="capture-grid">
           <div class="capture-item">
@@ -817,32 +831,32 @@ tr:hover {
           </div>
         </div>
         
-        <p style="color: var(--text-medium);"><i class="fas fa-info-circle" style="color: var(--primary);"></i> Utilise de <strong style="color: var(--text-dark);">véritables images systèmes</strong> (Cisco IOS, FortiOS, Linux, Windows) pour une émulation réaliste.</p>
+        <p style="color:var(--text-medium);"><i class="fas fa-info-circle" style="color:var(--primary);"></i> Utilise de <strong style="color:var(--text-dark);">véritables images systèmes</strong> (Cisco IOS, FortiOS, Linux, Windows) pour une émulation réaliste.</p>
         
         <div class="info-box" style="margin-top: 1.5rem;">
           <h4><i class="fas fa-info-circle"></i> Informations clés EVE-NG</h4>
-          <p style="color: var(--text-medium);">
-            <strong style="color: var(--text-dark);">Propriétaire/Développeur :</strong> EVE-NG Community & Professional Edition par <strong>Nikolay Korotkiy</strong><br>
-            <strong style="color: var(--text-dark);">Licence :</strong> Communauté (GPL) et Professionnelle (commerciale)<br>
-            <strong style="color: var(--text-dark);">Versions principales :</strong> 
+          <p style="color:var(--text-medium);">
+            <strong style="color:var(--text-dark);">Propriétaire/Développeur :</strong> EVE-NG Community & Professional Edition par <strong>Nikolay Korotkiy</strong><br>
+            <strong style="color:var(--text-dark);">Licence :</strong> Communauté (GPL) et Professionnelle (commerciale)<br>
+            <strong style="color:var(--text-dark);">Versions principales :</strong> 
             <span class="version-badge">Community 5.0</span>
             <span class="version-badge">Professional 5.0</span>
             <span class="version-badge">Pro 6.0 (dernière)</span><br>
-            <strong style="color: var(--text-dark);">Base système :</strong> Ubuntu Server (18.04/20.04/22.04 LTS)
+            <strong style="color:var(--text-dark);">Base système :</strong> Ubuntu Server (18.04/20.04/22.04 LTS)
           </p>
         </div>
       </div>
       
       <div class="card card-highlight fade-in">
         <h3><i class="fas fa-sitemap"></i> 1.2 Architecture technique</h3>
-        <p style="color: var(--text-medium);">EVE-NG repose sur une architecture robuste :</p>
+        <p style="color:var(--text-medium);">EVE-NG repose sur une architecture robuste :</p>
         
         <ul>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Hyperviseur</strong> : KVM fonctionnant sur Ubuntu Server</li>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Virtualisation</strong> : QEMU pour les équipements réseau</li>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Interconnexion</strong> : Bridges Linux (br0, br1, br2...)</li>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Interface</strong> : Web (Apache/Nginx) pour administration centralisée</li>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Stockage</strong> : LVM pour gestion des images et snapshots</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Hyperviseur</strong> : KVM fonctionnant sur Ubuntu Server</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Virtualisation</strong> : QEMU pour les équipements réseau</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Interconnexion</strong> : Bridges Linux (br0, br1, br2...)</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Interface</strong> : Web (Apache/Nginx) pour administration centralisée</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Stockage</strong> : LVM pour gestion des images et snapshots</li>
         </ul>
         
         <div class="mermaid-container">
@@ -888,7 +902,7 @@ tr:hover {
               style F fill:#fff3e0,stroke:#f59e0b,stroke-width:2px
               style I fill:#e0f2fe,stroke:#0ea5e9,stroke-width:2px
           </div>
-          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 1 : Architecture modulaire d'EVE-NG</p>
+          <p style="color:var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 1 : Architecture modulaire d'EVE-NG</p>
         </div>
       </div>
       
@@ -900,7 +914,7 @@ tr:hover {
              class="clickable-image"
              onclick="openImageModal('images/eve-ng-architecture-interne.png', 'Architecture EVE-NG', 'Figure 1 : Architecture EVE-NG montrant KVM, QEMU, bridges Linux et interface web')">
         
-        <p style="color: var(--muted); font-size: 0.9rem; text-align: center;">
+        <p style="color:var(--muted); font-size: 0.9rem; text-align: center;">
           Figure 1 : Architecture EVE-NG montrant KVM, QEMU, bridges Linux et interface web
         </p>
         
@@ -909,7 +923,7 @@ tr:hover {
              class="clickable-image"
              onclick="openImageModal('images/qemu-kvm-images-pnet-2.png', 'Architecture QEMU KVM', 'Figure 2 : Architecture QEMU et KVM dans EVE-NG')">
         
-        <p style="color: var(--muted); font-size: 0.9rem; text-align: center;">
+        <p style="color:var(--muted); font-size: 0.9rem; text-align: center;">
           Figure 2 : Architecture QEMU et KVM dans EVE-NG
         </p>
         
@@ -918,24 +932,24 @@ tr:hover {
              class="clickable-image"
              onclick="openImageModal('images/qemu-kvm-images-pnet-1.png', 'Images réseau EVE-NG', 'Figure 3 : Images réseau et configuration dans EVE-NG')">
         
-        <p style="color: var(--muted); font-size: 0.9rem; text-align: center;">
+        <p style="color:var(--muted); font-size: 0.9rem; text-align: center;">
           Figure 3 : Images réseau et configuration dans EVE-NG
         </p>
       </div>
       
       <div class="info-box" style="margin-top: 1.5rem;">
         <h4><i class="fas fa-cogs"></i> Comment fonctionne EVE-NG ?</h4>
-        <p style="color: var(--text-medium);">
-          <strong style="color: var(--text-dark);">1. Orchestration via interface web :</strong> L'utilisateur crée une topologie via l'interface web qui génère des configurations XML pour KVM.<br>
-          <strong style="color: var(--text-dark);">2. Virtualisation avec KVM :</strong> KVM utilise l'extension de virtualisation du CPU (Intel VT-x/AMD-V) pour exécuter les VMs.<br>
-          <strong style="color: var(--text-dark);">3. Émulation matérielle avec QEMU :</strong> QEMU simule le matériel spécifique (cartes réseau, CPU) pour chaque image d'équipement.<br>
-          <strong style="color: var(--text-dark);">4. Réseau via bridges Linux :</strong> Les bridges agissent comme des switchs virtuels interconnectant toutes les VMs.<br>
-          <strong style="color: var(--text-dark);">5. Console d'accès :</strong> Chaque nœud est accessible via Telnet/SSH sur des ports spécifiques (2001, 2002...).
+        <p style="color:var(--text-medium);">
+          <strong style="color:var(--text-dark);">1. Orchestration via interface web :</strong> L'utilisateur crée une topologie via l'interface web qui génère des configurations XML pour KVM.<br>
+          <strong style="color:var(--text-dark);">2. Virtualisation avec KVM :</strong> KVM utilise l'extension de virtualisation du CPU (Intel VT-x/AMD-V) pour exécuter les VMs.<br>
+          <strong style="color:var(--text-dark);">3. Émulation matérielle avec QEMU :</strong> QEMU simule le matériel spécifique (cartes réseau, CPU) pour chaque image d'équipement.<br>
+          <strong style="color:var(--text-dark);">4. Réseau via bridges Linux :</strong> Les bridges agissent comme des switchs virtuels interconnectant toutes les VMs.<br>
+          <strong style="color:var(--text-dark);">5. Console d'accès :</strong> Chaque nœud est accessible via Telnet/SSH sur des ports spécifiques (2001, 2002...).
         </p>
       </div>
       
-      <p style="color: var(--text-medium); margin-top: 1rem;">
-        <i class="fas fa-lightbulb" style="color: var(--warning);"></i> EVE-NG supporte plus de 20 vendeurs différents, permettant de créer des environnements multi-technologiques.
+      <p style="color:var(--text-medium); margin-top: 1rem;">
+        <i class="fas fa-lightbulb" style="color:var(--warning);"></i> EVE-NG supporte plus de 20 vendeurs différents, permettant de créer des environnements multi-technologiques.
       </p>
     </section>
     
@@ -991,7 +1005,7 @@ tr:hover {
                class="clickable-image"
                onclick="openImageModal('images/Capture-Interface-Web-EVE-NG.png', 'Interface Web EVE-NG', 'Vue d\'ensemble des topologies et nœuds')">
           
-          <p style="color: var(--muted); font-size: 0.9rem; text-align: center;">
+          <p style="color:var(--muted); font-size: 0.9rem; text-align: center;">
             Figure 1 : Vue d'ensemble des topologies et nœuds
           </p>
         </div>
@@ -1004,7 +1018,7 @@ tr:hover {
                class="clickable-image"
                onclick="openImageModal('images/Capture-Console-acces-aux-equipements.png', 'Console accès équipements', 'Accès Telnet/SSH via navigateur')">
           
-          <p style="color: var(--muted); font-size: 0.9rem; text-align: center;">
+          <p style="color:var(--muted); font-size: 0.9rem; text-align: center;">
             Figure 2 : Accès Telnet/SSH via navigateur
           </p>
         </div>
@@ -1012,29 +1026,29 @@ tr:hover {
       
       <div class="card card-highlight fade-in">
         <h3><i class="fas fa-shield-alt"></i> 1.4 Apport sécurité</h3>
-        <p style="color: var(--text-medium);">EVE-NG permet de :</p>
+        <p style="color:var(--text-medium);">EVE-NG permet de :</p>
         
         <div class="capture-grid">
           <div class="capture-item">
             <h4><i class="fas fa-object-group"></i> Segmentation</h4>
-            <p style="color: var(--text-medium);">Création de VLANs, VRF, zones de sécurité</p>
+            <p style="color:var(--text-medium);">Création de VLANs, VRF, zones de sécurité</p>
           </div>
           <div class="capture-item">
             <h4><i class="fas fa-bug"></i> Simulation d'attaques</h4>
-            <p style="color: var(--text-medium);">Scan, exploitation, mouvement latéral</p>
+            <p style="color:var(--text-medium);">Scan, exploitation, mouvement latéral</p>
           </div>
           <div class="capture-item">
             <h4><i class="fas fa-filter"></i> Test de règles</h4>
-            <p style="color: var(--text-medium);">Validation des politiques firewall/IDS</p>
+            <p style="color:var(--text-medium);">Validation des politiques firewall/IDS</p>
           </div>
           <div class="capture-item">
             <h4><i class="fas fa-clipboard-check"></i> Validation d'architectures</h4>
-            <p style="color: var(--text-medium);">Test avant déploiement en production</p>
+            <p style="color:var(--text-medium);">Test avant déploiement en production</p>
           </div>
         </div>
         
         <div class="warning-box">
-          <p><i class="fas fa-exclamation-triangle" style="color: var(--danger);"></i> <strong style="color: var(--text-dark);">Important :</strong> Toutes les activités malveillantes sont confinées au laboratoire, sans impact sur les systèmes de production.</p>
+          <p><i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i> <strong style="color:var(--text-dark);">Important :</strong> Toutes les activités malveillantes sont confinées au laboratoire, sans impact sur les systèmes de production.</p>
         </div>
         
         <div class="image-placeholder">
@@ -1059,18 +1073,18 @@ tr:hover {
           <div class="capture-item">
             <h4><i class="fas fa-microchip"></i> Matériel</h4>
             <ul style="text-align: left; margin-top: 0.5rem;">
-              <li style="color: var(--text-medium);">CPU : 4+ cœurs (Intel VT-x/AMD-V)</li>
-              <li style="color: var(--text-medium);">RAM : 16+ Go (32 Go recommandé)</li>
-              <li style="color: var(--text-medium);">Stockage : 100+ Go SSD</li>
-              <li style="color: var(--text-medium);">Réseau : 2+ interfaces</li>
+              <li style="color:var(--text-medium);">CPU : 4+ cœurs (Intel VT-x/AMD-V)</li>
+              <li style="color:var(--text-medium);">RAM : 16+ Go (32 Go recommandé)</li>
+              <li style="color:var(--text-medium);">Stockage : 100+ Go SSD</li>
+              <li style="color:var(--text-medium);">Réseau : 2+ interfaces</li>
             </ul>
           </div>
           <div class="capture-item">
             <h4><i class="fas fa-server"></i> Virtualisation</h4>
             <ul style="text-align: left; margin-top: 0.5rem;">
-              <li style="color: var(--text-medium);">VMware ESXi / vSphere</li>
-              <li style="color: var(--text-medium);">Proxmox VE</li>
-              <li style="color: var(--text-medium);">Bare-metal (recommandé)</li>
+              <li style="color:var(--text-medium);">VMware ESXi / vSphere</li>
+              <li style="color:var(--text-medium);">Proxmox VE</li>
+              <li style="color:var(--text-medium);">Bare-metal (recommandé)</li>
             </ul>
           </div>
         </div>
@@ -1083,7 +1097,7 @@ tr:hover {
                class="clickable-image"
                onclick="openImageModal('images/Capture-Installation-EVE-NG-Community.jpg', 'Installation EVE-NG', 'Installation Bare-metal sur Ubuntu Server')">
           
-          <p style="color: var(--muted); font-size: 0.9rem; text-align: center;">
+          <p style="color:var(--muted); font-size: 0.9rem; text-align: center;">
             Figure 1 : Installation Bare-metal sur Ubuntu Server
           </p>
         </div>
@@ -1195,26 +1209,26 @@ https://[IP_EVE-NG]
               K-->>W: Nœud arrêté
               W-->>U: Confirmation
           </div>
-          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 2 : Séquence de fonctionnement d'EVE-NG</p>
+          <p style="color:var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 2 : Séquence de fonctionnement d'EVE-NG</p>
         </div>
         
         <div class="info-box">
           <h4><i class="fas fa-tasks"></i> Rôles des composants</h4>
           <ul>
-            <li style="color: var(--text-medium);">
-              <strong style="color: var(--text-dark);">Interface Web (Apache/PHP) :</strong> Orchestrateur principal, génère les fichiers de configuration XML pour KVM
+            <li style="color:var(--text-medium);">
+              <strong style="color:var(--text-dark);">Interface Web (Apache/PHP) :</strong> Orchestrateur principal, génère les fichiers de configuration XML pour KVM
             </li>
-            <li style="color: var(--text-medium);">
-              <strong style="color: var(--text-dark);">MySQL :</strong> Stocke toutes les configurations, topologies, utilisateurs et permissions
+            <li style="color:var(--text-medium);">
+              <strong style="color:var(--text-dark);">MySQL :</strong> Stocke toutes les configurations, topologies, utilisateurs et permissions
             </li>
-            <li style="color: var(--text-medium);">
-              <strong style="color: var(--text-dark);">KVM :</strong> Gère le cycle de vie des VMs (start/stop/suspend/snapshot)
+            <li style="color:var(--text-medium);">
+              <strong style="color:var(--text-dark);">KVM :</strong> Gère le cycle de vie des VMs (start/stop/suspend/snapshot)
             </li>
-            <li style="color: var(--text-medium);">
-              <strong style="color: var(--text-dark);">QEMU :</strong> Émule le matériel spécifique pour chaque type d'équipement
+            <li style="color:var(--text-medium);">
+              <strong style="color:var(--text-dark);">QEMU :</strong> Émule le matériel spécifique pour chaque type d'équipement
             </li>
-            <li style="color: var(--text-medium);">
-              <strong style="color: var(--text-dark);">Bridges Linux :</strong> Créent un réseau virtuel isolé avec possibilité de connexion au réseau physique
+            <li style="color:var(--text-medium);">
+              <strong style="color:var(--text-dark);">Bridges Linux :</strong> Créent un réseau virtuel isolé avec possibilité de connexion au réseau physique
             </li>
           </ul>
         </div>
@@ -1252,8 +1266,8 @@ https://[IP_EVE-NG]
           </code>
         </div>
         
-        <p style="color: var(--text-medium); margin-top: 1rem;">
-          <i class="fas fa-lightbulb" style="color: var(--warning);"></i> Chaque lab est isolé dans son propre répertoire avec ses fichiers de configuration et états de machines.
+        <p style="color:var(--text-medium); margin-top: 1rem;">
+          <i class="fas fa-lightbulb" style="color:var(--warning);"></i> Chaque lab est isolé dans son propre répertoire avec ses fichiers de configuration et états de machines.
         </p>
       </div>
     </section>
@@ -1264,12 +1278,12 @@ https://[IP_EVE-NG]
       
       <div class="card fade-in">
         <h3><i class="fas fa-ethernet"></i> 3.1 Configuration des interfaces réseau</h3>
-        <p style="color: var(--text-medium);">Dans EVE-NG, chaque équipement peut être connecté à différents réseaux :</p>
+        <p style="color:var(--text-medium);">Dans EVE-NG, chaque équipement peut être connecté à différents réseaux :</p>
         
         <ul>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Clouds</strong> : Connexion au réseau physique</li>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Bridges</strong> : Réseaux virtuels internes (VLANs)</li>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">MGMT</strong> : Réseau de management dédié</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Clouds</strong> : Connexion au réseau physique</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Bridges</strong> : Réseaux virtuels internes (VLANs)</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">MGMT</strong> : Réseau de management dédié</li>
         </ul>
         
         <div class="image-placeholder">
@@ -1284,12 +1298,12 @@ https://[IP_EVE-NG]
       
       <div class="card card-highlight fade-in">
         <h3><i class="fas fa-exchange-alt"></i> 3.2 Routage FRR (Free Range Routing)</h3>
-        <p style="color: var(--text-medium);">FRR est une suite de routage open-source intégrée dans EVE-NG :</p>
+        <p style="color:var(--text-medium);">FRR est une suite de routage open-source intégrée dans EVE-NG :</p>
         
         <div class="capture-grid">
           <div class="capture-item">
             <h4><i class="fas fa-sync-alt"></i> OSPF</h4>
-            <p style="color: var(--text-medium);">Routage interne (Area 0, redistribution)</p>
+            <p style="color:var(--text-medium);">Routage interne (Area 0, redistribution)</p>
             <div class="code-block" style="margin-top: 0.5rem; font-size: 0.8rem;">
               <code>
 router ospf<br>
@@ -1300,7 +1314,7 @@ router ospf<br>
           </div>
           <div class="capture-item">
             <h4><i class="fas fa-globe"></i> BGP</h4>
-            <p style="color: var(--text-medium);">Routage externe (AS, neighbors, policies)</p>
+            <p style="color:var(--text-medium);">Routage externe (AS, neighbors, policies)</p>
             <div class="code-block" style="margin-top: 0.5rem; font-size: 0.8rem;">
               <code>
 router bgp 65001<br>
@@ -1328,41 +1342,41 @@ router bgp 65001<br>
       
       <div class="card fade-in">
         <h3><i class="fas fa-layer-group"></i> 4.1 Présentation du Stack ELK</h3>
-        <p style="color: var(--text-medium);">Le Stack ELK est une solution <strong style="color: var(--text-dark);">open-source</strong> de collecte, d'indexation et de visualisation des logs. Il constitue la base de nombreux SIEM modernes.</p>
+        <p style="color:var(--text-medium);">Le Stack ELK est une solution <strong style="color:var(--text-dark);">open-source</strong> de collecte, d'indexation et de visualisation des logs. Il constitue la base de nombreux SIEM modernes.</p>
         
         <div class="capture-grid">
-          <div class="capture-item" style="background: rgba(56, 189, 248, 0.05);">
-            <h4 style="color: var(--primary);">Elasticsearch</h4>
-            <p style="color: var(--text-medium);">Moteur de recherche et d'indexation</p>
+          <div class="capture-item" style="background:rgba(56, 189, 248, 0.05);">
+            <h4 style="color:var(--primary);">Elasticsearch</h4>
+            <p style="color:var(--text-medium);">Moteur de recherche et d'indexation</p>
           </div>
-          <div class="capture-item" style="background: rgba(34, 197, 94, 0.05);">
-            <h4 style="color: var(--accent);">Logstash</h4>
-            <p style="color: var(--text-medium);">Traitement et transformation des logs</p>
+          <div class="capture-item" style="background:rgba(34, 197, 94, 0.05);">
+            <h4 style="color:var(--accent);">Logstash</h4>
+            <p style="color:var(--text-medium);">Traitement et transformation des logs</p>
           </div>
-          <div class="capture-item" style="background: rgba(245, 158, 11, 0.05);">
-            <h4 style="color: var(--warning);">Kibana</h4>
-            <p style="color: var(--text-medium);">Visualisation et analyse</p>
+          <div class="capture-item" style="background:rgba(245, 158, 11, 0.05);">
+            <h4 style="color:var(--warning);">Kibana</h4>
+            <p style="color:var(--text-medium);">Visualisation et analyse</p>
           </div>
         </div>
         
-        <p style="margin-top: 1rem; color: var(--text-medium);"><i class="fas fa-lightbulb" style="color: var(--warning);"></i> Dans notre labo, nous utilisons <strong style="color: var(--text-dark);">Filebeat</strong> à la place de Logstash pour un agent plus léger.</p>
+        <p style="margin-top: 1rem; color:var(--text-medium);"><i class="fas fa-lightbulb" style="color:var(--warning);"></i> Dans notre labo, nous utilisons <strong style="color:var(--text-dark);">Filebeat</strong> à la place de Logstash pour un agent plus léger.</p>
         
         <div class="info-box" style="margin-top: 1.5rem;">
           <h4><i class="fas fa-info-circle"></i> Informations clés Elastic Stack</h4>
-          <p style="color: var(--text-medium);">
-            <strong style="color: var(--text-dark);">Éditeur :</strong> Elastic N.V. (anciennement Elasticsearch BV)<br>
-            <strong style="color: var(--text-dark);">Licence :</strong> Elastic License (source disponible) + SSPL<br>
-            <strong style="color: var(--text-dark);">Version actuelle :</strong> 
+          <p style="color:var(--text-medium);">
+            <strong style="color:var(--text-dark);">Éditeur :</strong> Elastic N.V. (anciennement Elasticsearch BV)<br>
+            <strong style="color:var(--text-dark);">Licence :</strong> Elastic License (source disponible) + SSPL<br>
+            <strong style="color:var(--text-dark);">Version actuelle :</strong> 
             <span class="version-badge elastic-badge">Elasticsearch 8.12</span>
             <span class="version-badge kibana-badge">Kibana 8.12</span>
             <span class="version-badge filebeat-badge">Filebeat 8.12</span><br>
-            <strong style="color: var(--text-dark);">Alternatives open-source :</strong> OpenSearch (fork d'Elasticsearch 7.10)
+            <strong style="color:var(--text-dark);">Alternatives open-source :</strong> OpenSearch (fork d'Elasticsearch 7.10)
           </p>
         </div>
       </div>
       
-      <p style="color: var(--text-medium); margin-top: 1rem;">
-        <i class="fas fa-history" style="color: var(--primary);"></i> ELK Stack a été renommé "Elastic Stack" mais conserve l'acronyme populaire.
+      <p style="color:var(--text-medium); margin-top: 1rem;">
+        <i class="fas fa-history" style="color:var(--primary);"></i> ELK Stack a été renommé "Elastic Stack" mais conserve l'acronyme populaire.
       </p>
     </section>
     
@@ -1372,13 +1386,13 @@ router bgp 65001<br>
       
       <div class="card fade-in">
         <h3><i class="fas fa-search"></i> 4.2 Elasticsearch</h3>
-        <p style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Elasticsearch</strong> est un moteur de recherche distribué capable d'indexer des millions d'événements en temps réel.</p>
+        <p style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Elasticsearch</strong> est un moteur de recherche distribué capable d'indexer des millions d'événements en temps réel.</p>
         
         <ul>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Index</strong> : Base de données logique (ex: logs-2024.01)</li>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Shards</strong> : Partitionnement horizontal des données</li>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Replicas</strong> : Copies pour redondance et performance</li>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Cluster</strong> : Ensemble de nœuds (master, data, ingest)</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Index</strong> : Base de données logique (ex: logs-2024.01)</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Shards</strong> : Partitionnement horizontal des données</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Replicas</strong> : Copies pour redondance et performance</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Cluster</strong> : Ensemble de nœuds (master, data, ingest)</li>
         </ul>
         
         <div class="mermaid-container">
@@ -1447,7 +1461,7 @@ router bgp 65001<br>
               style F fill:#f3e5f5,stroke:#7b1fa2
               style K fill:#ffebee,stroke:#d32f2f
           </div>
-          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 3 : Architecture cluster Elasticsearch</p>
+          <p style="color:var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 3 : Architecture cluster Elasticsearch</p>
         </div>
         
         <div class="image-placeholder">
@@ -1462,7 +1476,7 @@ router bgp 65001<br>
       
       <div class="card card-highlight fade-in">
         <h3><i class="fas fa-file-export"></i> 4.3 Filebeat</h3>
-        <p style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Filebeat</strong> est un agent léger installé sur les machines supervisées.</p>
+        <p style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Filebeat</strong> est un agent léger installé sur les machines supervisées.</p>
         
         <div class="code-block">
           <code>
@@ -1484,12 +1498,12 @@ setup.kibana:<br>
         
         <div class="info-box" style="margin-top: 1.5rem;">
           <h4><i class="fas fa-cogs"></i> Comment fonctionne Filebeat ?</h4>
-          <p style="color: var(--text-medium);">
-            <strong style="color: var(--text-dark);">1. Harvesters (Moissonneurs) :</strong> Lire les fichiers ligne par ligne<br>
-            <strong style="color: var(--text-dark);">2. Registry (Registre) :</strong> Suivre la position de lecture dans chaque fichier<br>
-            <strong style="color: var(--text-dark);">3. Spooler (Tampon) :</strong> Agrège les événements avant envoi<br>
-            <strong style="color: var(--text-dark);">4. Output (Sortie) :</strong> Envoi vers Elasticsearch, Logstash ou Kafka<br>
-            <strong style="color: var(--text-dark);">5. Backpressure :</strong> Gestion de charge pour éviter la saturation
+          <p style="color:var(--text-medium);">
+            <strong style="color:var(--text-dark);">1. Harvesters (Moissonneurs) :</strong> Lire les fichiers ligne par ligne<br>
+            <strong style="color:var(--text-dark);">2. Registry (Registre) :</strong> Suivre la position de lecture dans chaque fichier<br>
+            <strong style="color:var(--text-dark);">3. Spooler (Tampon) :</strong> Agrège les événements avant envoi<br>
+            <strong style="color:var(--text-dark);">4. Output (Sortie) :</strong> Envoi vers Elasticsearch, Logstash ou Kafka<br>
+            <strong style="color:var(--text-dark);">5. Backpressure :</strong> Gestion de charge pour éviter la saturation
           </p>
         </div>
         
@@ -1516,8 +1530,8 @@ setup.kibana:<br>
             <span class="badge badge-warning">zeek</span>
             <span class="badge badge-warning">osquery</span>
           </div>
-          <p style="color: var(--text-medium); font-size: 0.9rem; margin-top: 0.5rem;">
-            <i class="fas fa-info-circle" style="color: var(--primary);"></i> Chaque module inclut des pipelines d'ingestion prédéfinis pour parser les logs spécifiques.
+          <p style="color:var(--text-medium); font-size: 0.9rem; margin-top: 0.5rem;">
+            <i class="fas fa-info-circle" style="color:var(--primary);"></i> Chaque module inclut des pipelines d'ingestion prédéfinis pour parser les logs spécifiques.
           </p>
         </div>
       </div>
@@ -1528,24 +1542,24 @@ setup.kibana:<br>
       <h2><i class="fas fa-chart-bar"></i> 4.4 Kibana - Interface de visualisation</h2>
       
       <div class="card fade-in">
-        <p style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Kibana</strong> est l'interface graphique du Stack ELK. Elle permet :</p>
+        <p style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Kibana</strong> est l'interface graphique du Stack ELK. Elle permet :</p>
         
         <div class="capture-grid">
           <div class="capture-item">
             <h4><i class="fas fa-tachometer-alt"></i> Tableaux de bord</h4>
-            <p style="color: var(--text-medium);">Widgets personnalisables (graphiques, métriques)</p>
+            <p style="color:var(--text-medium);">Widgets personnalisables (graphiques, métriques)</p>
           </div>
           <div class="capture-item">
             <h4><i class="fas fa-search"></i> Recherche avancée</h4>
-            <p style="color: var(--text-medium);">Requêtes KQL (Kibana Query Language)</p>
+            <p style="color:var(--text-medium);">Requêtes KQL (Kibana Query Language)</p>
           </div>
           <div class="capture-item">
             <h4><i class="fas fa-exclamation-triangle"></i> Détection d'anomalies</h4>
-            <p style="color: var(--text-medium);">Machine Learning pour comportements suspects</p>
+            <p style="color:var(--text-medium);">Machine Learning pour comportements suspects</p>
           </div>
           <div class="capture-item">
             <h4><i class="fas fa-bell"></i> Alertes</h4>
-            <p style="color: var(--text-medium);">Notifications sur seuils ou patterns</p>
+            <p style="color:var(--text-medium);">Notifications sur seuils ou patterns</p>
           </div>
         </div>
         
@@ -1598,7 +1612,7 @@ setup.kibana:<br>
               style A fill:#e8eaf6,stroke:#303f9f
               style S fill:#ffebee,stroke:#d32f2f
           </div>
-          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 4 : Écosystème Kibana et ses fonctionnalités</p>
+          <p style="color:var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 4 : Écosystème Kibana et ses fonctionnalités</p>
         </div>
         
         <div class="image-placeholder" style="min-height: 300px; margin-top: 1.5rem;">
@@ -1683,16 +1697,16 @@ setup.kibana:<br>
               KB->>ES: Gestion des index (_ilm/policy)
               ES-->>KB: Politiques appliquées
           </div>
-          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 5 : Flux complet de traitement des logs dans ELK Stack</p>
+          <p style="color:var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 5 : Flux complet de traitement des logs dans ELK Stack</p>
         </div>
         
         <div class="info-box">
           <h4><i class="fas fa-bolt"></i> Performance et échelle</h4>
-          <p style="color: var(--text-medium);">
-            <strong style="color: var(--text-dark);">Débit :</strong> Elasticsearch peut indexer jusqu'à 100,000+ événements/seconde sur un cluster moyen<br>
-            <strong style="color: var(--text-dark);">Latence :</strong> Moins de 1 seconde entre génération du log et disponibilité dans Kibana<br>
-            <strong style="color: var(--text-dark);">Stockage :</strong> Compression via algorithmes LZ4 et DEFLATE (réduction 70-90%)<br>
-            <strong style="color: var(--text-dark);">Rétention :</strong> Gestion automatique via ILM (Index Lifecycle Management)
+          <p style="color:var(--text-medium);">
+            <strong style="color:var(--text-dark);">Débit :</strong> Elasticsearch peut indexer jusqu'à 100,000+ événements/seconde sur un cluster moyen<br>
+            <strong style="color:var(--text-dark);">Latence :</strong> Moins de 1 seconde entre génération du log et disponibilité dans Kibana<br>
+            <strong style="color:var(--text-dark);">Stockage :</strong> Compression via algorithmes LZ4 et DEFLATE (réduction 70-90%)<br>
+            <strong style="color:var(--text-dark);">Rétention :</strong> Gestion automatique via ILM (Index Lifecycle Management)
           </p>
         </div>
         
@@ -1741,8 +1755,8 @@ setup.kibana:<br>
           </code>
         </div>
         
-        <p style="color: var(--text-medium); margin-top: 1rem;">
-          <i class="fas fa-lightbulb" style="color: var(--warning);"></i> Le mapping définit le type de chaque champ (text, keyword, date, ip, geo_point) et comment il est indexé pour la recherche.
+        <p style="color:var(--text-medium); margin-top: 1rem;">
+          <i class="fas fa-lightbulb" style="color:var(--warning);"></i> Le mapping définit le type de chaque champ (text, keyword, date, ip, geo_point) et comment il est indexé pour la recherche.
         </p>
       </div>
     </section>
@@ -1752,7 +1766,7 @@ setup.kibana:<br>
       <h2><i class="fab fa-docker"></i> 5. Déploiement ELK avec Docker</h2>
       
       <div class="card fade-in">
-        <p style="color: var(--text-medium);">Docker permet un déploiement rapide, isolé et reproductible d'Elasticsearch, Filebeat et Kibana.</p>
+        <p style="color:var(--text-medium);">Docker permet un déploiement rapide, isolé et reproductible d'Elasticsearch, Filebeat et Kibana.</p>
         
         <div class="code-block">
           <code>
@@ -1799,7 +1813,7 @@ volumes:<br>
       <h2><i class="fas fa-robot"></i> 6. Automatisation avec Ansible</h2>
       
       <div class="card fade-in">
-        <p style="color: var(--text-medium);">Ansible permet l'installation et configuration automatique du stack ELK et des machines du laboratoire.</p>
+        <p style="color:var(--text-medium);">Ansible permet l'installation et configuration automatique du stack ELK et des machines du laboratoire.</p>
         
         <div class="code-block">
           <code>
@@ -1846,31 +1860,31 @@ volumes:<br>
       <h2><i class="fas fa-puzzle-piece"></i> 7. Intégration EVE-NG & ELK</h2>
       
       <div class="card fade-in">
-        <p style="color: var(--text-medium);">L'intégration d'EVE-NG avec le Stack ELK permet de superviser en temps réel l'ensemble des machines du laboratoire.</p>
+        <p style="color:var(--text-medium);">L'intégration d'EVE-NG avec le Stack ELK permet de superviser en temps réel l'ensemble des machines du laboratoire.</p>
         
         <div style="text-align: center; margin: 2rem 0;">
-          <div style="display: inline-block; padding: 1rem 2rem; background: var(--card-bg-light); border-radius: 8px; margin: 0.5rem; border: 1px solid var(--border-light);">
-            <p style="color: var(--text-dark); font-weight: 600;">EVE-NG</p>
-            <p><i class="fas fa-arrow-down" style="color: var(--primary);"></i></p>
-            <p style="color: var(--text-medium);">Génère logs systèmes et réseau</p>
+          <div style="display: inline-block; padding: 1rem 2rem; background:#12122a; border-radius: 8px; margin: 0.5rem; border:1px solid var(--border-light);">
+            <p style="color:var(--text-dark); font-weight: 600;">EVE-NG</p>
+            <p><i class="fas fa-arrow-down" style="color:var(--primary);"></i></p>
+            <p style="color:var(--text-medium);">Génère logs systèmes et réseau</p>
           </div>
           
-          <div style="display: inline-block; padding: 1rem 2rem; background: var(--card-bg-light); border-radius: 8px; margin: 0.5rem; border: 1px solid var(--border-light);">
-            <p style="color: var(--text-dark); font-weight: 600;">Filebeat</p>
-            <p><i class="fas fa-arrow-down" style="color: var(--primary);"></i></p>
-            <p style="color: var(--text-medium);">Collecte et envoie vers Elasticsearch</p>
+          <div style="display: inline-block; padding: 1rem 2rem; background:#12122a; border-radius: 8px; margin: 0.5rem; border:1px solid var(--border-light);">
+            <p style="color:var(--text-dark); font-weight: 600;">Filebeat</p>
+            <p><i class="fas fa-arrow-down" style="color:var(--primary);"></i></p>
+            <p style="color:var(--text-medium);">Collecte et envoie vers Elasticsearch</p>
           </div>
           
-          <div style="display: inline-block; padding: 1rem 2rem; background: var(--card-bg-light); border-radius: 8px; margin: 0.5rem; border: 1px solid var(--border-light);">
-            <p style="color: var(--text-dark); font-weight: 600;">Elasticsearch</p>
-            <p><i class="fas fa-arrow-down" style="color: var(--primary);"></i></p>
-            <p style="color: var(--text-medium);">Indexe et stocke les logs</p>
+          <div style="display: inline-block; padding: 1rem 2rem; background:#12122a; border-radius: 8px; margin: 0.5rem; border:1px solid var(--border-light);">
+            <p style="color:var(--text-dark); font-weight: 600;">Elasticsearch</p>
+            <p><i class="fas fa-arrow-down" style="color:var(--primary);"></i></p>
+            <p style="color:var(--text-medium);">Indexe et stocke les logs</p>
           </div>
           
-          <div style="display: inline-block; padding: 1rem 2rem; background: var(--card-bg-light); border-radius: 8px; margin: 0.5rem; border: 1px solid var(--border-light);">
-            <p style="color: var(--text-dark); font-weight: 600;">Kibana</p>
-            <p><i class="fas fa-chart-line" style="color: var(--primary);"></i></p>
-            <p style="color: var(--text-medium);">Analyse et visualisation</p>
+          <div style="display: inline-block; padding: 1rem 2rem; background:#12122a; border-radius: 8px; margin: 0.5rem; border:1px solid var(--border-light);">
+            <p style="color:var(--text-dark); font-weight: 600;">Kibana</p>
+            <p><i class="fas fa-chart-line" style="color:var(--primary);"></i></p>
+            <p style="color:var(--text-medium);">Analyse et visualisation</p>
           </div>
         </div>
         
@@ -1931,7 +1945,7 @@ volumes:<br>
               style KB fill:#fce7f3,stroke:#db2777
               style SOC fill:#dbeafe,stroke:#3b82f6
           </div>
-          <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 6 : Intégration complète EVE-NG + ELK Stack</p>
+          <p style="color:var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 6 : Intégration complète EVE-NG + ELK Stack</p>
         </div>
         
         <div class="image-placeholder" style="min-height: 250px;">
@@ -1953,35 +1967,35 @@ volumes:<br>
         <h3><i class="fas fa-play-circle"></i> Simulation d'attaque multi-étapes</h3>
         
         <div style="display: flex; flex-direction: column; gap: 1rem; margin: 1.5rem 0;">
-          <div style="display: flex; align-items: center; background: rgba(239, 68, 68, 0.05); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--danger);">
-            <div style="background: var(--danger); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">1</div>
+          <div style="display: flex; align-items: center; background:rgba(239, 68, 68, 0.05); padding: 1rem; border-radius: 8px; border-left:4px solid var(--danger);">
+            <div style="background:rgba(239,68,68,.18); color:white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">1</div>
             <div>
-              <h4 style="color: var(--danger); margin: 0;">Reconnaissance</h4>
-              <p style="color: var(--text-medium);">Scan réseau avec Nmap depuis l'attaquant</p>
+              <h4 style="color:var(--danger); margin: 0;">Reconnaissance</h4>
+              <p style="color:var(--text-medium);">Scan réseau avec Nmap depuis l'attaquant</p>
             </div>
           </div>
           
-          <div style="display: flex; align-items: center; background: rgba(239, 68, 68, 0.05); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--danger);">
-            <div style="background: var(--danger); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">2</div>
+          <div style="display: flex; align-items: center; background:rgba(239, 68, 68, 0.05); padding: 1rem; border-radius: 8px; border-left:4px solid var(--danger);">
+            <div style="background:rgba(239,68,68,.18); color:white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">2</div>
             <div>
-              <h4 style="color: var(--danger); margin: 0;">Exploitation</h4>
-              <p style="color: var(--text-medium);">Brute force SSH sur un serveur Linux</p>
+              <h4 style="color:var(--danger); margin: 0;">Exploitation</h4>
+              <p style="color:var(--text-medium);">Brute force SSH sur un serveur Linux</p>
             </div>
           </div>
           
-          <div style="display: flex; align-items: center; background: rgba(239, 68, 68, 0.05); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--danger);">
-            <div style="background: var(--danger); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">3</div>
+          <div style="display: flex; align-items: center; background:rgba(239, 68, 68, 0.05); padding: 1rem; border-radius: 8px; border-left:4px solid var(--danger);">
+            <div style="background:rgba(239,68,68,.18); color:white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">3</div>
             <div>
-              <h4 style="color: var(--danger); margin: 0;">Mouvement latéral</h4>
-              <p style="color: var(--text-medium);">Déplacement vers d'autres machines du réseau</p>
+              <h4 style="color:var(--danger); margin: 0;">Mouvement latéral</h4>
+              <p style="color:var(--text-medium);">Déplacement vers d'autres machines du réseau</p>
             </div>
           </div>
           
-          <div style="display: flex; align-items: center; background: rgba(239, 68, 68, 0.05); padding: 1rem; border-radius: 8px; border-left: 4px solid var(--danger);">
-            <div style="background: var(--danger); color: white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">4</div>
+          <div style="display: flex; align-items: center; background:rgba(239, 68, 68, 0.05); padding: 1rem; border-radius: 8px; border-left:4px solid var(--danger);">
+            <div style="background:rgba(239,68,68,.18); color:white; width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin-right: 1rem;">4</div>
             <div>
-              <h4 style="color: var(--danger); margin: 0;">Exfiltration</h4>
-              <p style="color: var(--text-medium);">Transfert de données sensibles vers l'extérieur</p>
+              <h4 style="color:var(--danger); margin: 0;">Exfiltration</h4>
+              <p style="color:var(--text-medium);">Transfert de données sensibles vers l'extérieur</p>
             </div>
           </div>
         </div>
@@ -2022,28 +2036,28 @@ volumes:<br>
       
       <div class="card fade-in">
         <h3><i class="fas fa-bell"></i> Alertes configurées</h3>
-        <p style="color: var(--text-medium);">Configuration d'alertes proactives dans Kibana :</p>
+        <p style="color:var(--text-medium);">Configuration d'alertes proactives dans Kibana :</p>
         
         <div class="capture-grid">
           <div class="capture-item">
             <h4><i class="fas fa-shield-alt"></i> Règle 1</h4>
-            <p style="color: var(--text-medium);">Trop de tentatives SSH échouées</p>
-            <p style="color: var(--muted); font-size: 0.9rem;">Seuil: >5/min depuis même IP</p>
+            <p style="color:var(--text-medium);">Trop de tentatives SSH échouées</p>
+            <p style="color:var(--muted); font-size: 0.9rem;">Seuil: >5/min depuis même IP</p>
           </div>
           <div class="capture-item">
             <h4><i class="fas fa-network-wired"></i> Règle 2</h4>
-            <p style="color: var(--text-medium);">Scan de ports détecté</p>
-            <p style="color: var(--muted); font-size: 0.9rem;">+50 connexions/5min à ports différents</p>
+            <p style="color:var(--text-medium);">Scan de ports détecté</p>
+            <p style="color:var(--muted); font-size: 0.9rem;">+50 connexions/5min à ports différents</p>
           </div>
           <div class="capture-item">
             <h4><i class="fas fa-database"></i> Règle 3</h4>
-            <p style="color: var(--text-medium);">Exfiltration de données</p>
-            <p style="color: var(--muted); font-size: 0.9rem;">Volume sortant anormal</p>
+            <p style="color:var(--text-medium);">Exfiltration de données</p>
+            <p style="color:var(--muted); font-size: 0.9rem;">Volume sortant anormal</p>
           </div>
           <div class="capture-item">
             <h4><i class="fas fa-user-check"></i> Règle 4</h4>
-            <p style="color: var(--text-medium);">Connexion hors heures bureau</p>
-            <p style="color: var(--muted); font-size: 0.9rem;">Accès SSH entre 20h-6h</p>
+            <p style="color:var(--text-medium);">Connexion hors heures bureau</p>
+            <p style="color:var(--muted); font-size: 0.9rem;">Accès SSH entre 20h-6h</p>
           </div>
         </div>
         
@@ -2083,45 +2097,45 @@ volumes:<br>
       
       <div class="card fade-in">
         <h3><i class="fas fa-check-circle"></i> Bilan du laboratoire</h3>
-        <p style="color: var(--text-medium);">Ce laboratoire basé sur EVE-NG et le Stack ELK constitue un environnement professionnel complet qui permet de :</p>
+        <p style="color:var(--text-medium);">Ce laboratoire basé sur EVE-NG et le Stack ELK constitue un environnement professionnel complet qui permet de :</p>
         
         <div class="capture-grid">
-          <div class="capture-item" style="background: rgba(56, 189, 248, 0.05);">
+          <div class="capture-item" style="background:rgba(56, 189, 248, 0.05);">
             <h4><i class="fas fa-network-wired"></i> Émuler</h4>
-            <p style="color: var(--text-medium);">Infrastructures réseau complexes</p>
+            <p style="color:var(--text-medium);">Infrastructures réseau complexes</p>
           </div>
-          <div class="capture-item" style="background: rgba(34, 197, 94, 0.05);">
+          <div class="capture-item" style="background:rgba(34, 197, 94, 0.05);">
             <h4><i class="fas fa-eye"></i> Superviser</h4>
-            <p style="color: var(--text-medium);">Logs et métriques en temps réel</p>
+            <p style="color:var(--text-medium);">Logs et métriques en temps réel</p>
           </div>
-          <div class="capture-item" style="background: rgba(245, 158, 11, 0.05);">
+          <div class="capture-item" style="background:rgba(245, 158, 11, 0.05);">
             <h4><i class="fas fa-shield-alt"></i> Sécuriser</h4>
-            <p style="color: var(--text-medium);">Détecter et répondre aux menaces</p>
+            <p style="color:var(--text-medium);">Détecter et répondre aux menaces</p>
           </div>
-          <div class="capture-item" style="background: rgba(139, 92, 246, 0.05);">
+          <div class="capture-item" style="background:rgba(139, 92, 246, 0.05);">
             <h4><i class="fas fa-graduation-cap"></i> Former</h4>
-            <p style="color: var(--text-medium);">Compétences infrastructure & sécurité</p>
+            <p style="color:var(--text-medium);">Compétences infrastructure & sécurité</p>
           </div>
         </div>
         
         <div class="info-box">
           <h4><i class="fas fa-rocket"></i> Valeur ajoutée professionnelle</h4>
-          <p style="color: var(--text-medium);">Ce projet démontre des compétences concrètes en <strong style="color: var(--text-dark);">infrastructure, virtualisation, automatisation et cybersécurité</strong>, alignées sur les exigences réelles des entreprises et des centres opérationnels de sécurité (SOC).</p>
+          <p style="color:var(--text-medium);">Ce projet démontre des compétences concrètes en <strong style="color:var(--text-dark);">infrastructure, virtualisation, automatisation et cybersécurité</strong>, alignées sur les exigences réelles des entreprises et des centres opérationnels de sécurité (SOC).</p>
         </div>
       </div>
       
       <div class="card card-highlight fade-in" style="margin-top: 2rem;">
         <h3><i class="fas fa-road"></i> Perspectives d'évolution</h3>
         <ul>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Intégration SOAR</strong> : TheHive/Cortex pour automatisation de réponse</li>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Cloud hybride</strong> : Extension vers AWS/Azure avec VPN Site-to-Site</li>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">EDR avancé</strong> : Wazuh/Osquery pour monitoring endpoint</li>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Conformité</strong> : Dashboards RGPD, ISO 27001, NIST CSF</li>
-          <li style="color: var(--text-medium);"><strong style="color: var(--text-dark);">Orchestration</strong> : Migration vers Kubernetes (Elastic Cloud on Kubernetes)</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Intégration SOAR</strong> : TheHive/Cortex pour automatisation de réponse</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Cloud hybride</strong> : Extension vers AWS/Azure avec VPN Site-to-Site</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">EDR avancé</strong> : Wazuh/Osquery pour monitoring endpoint</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Conformité</strong> : Dashboards RGPD, ISO 27001, NIST CSF</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Orchestration</strong> : Migration vers Kubernetes (Elastic Cloud on Kubernetes)</li>
         </ul>
         
-        <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--border-light);">
-          <h3 style="color: var(--primary);">Merci pour votre attention</h3>
+        <div style="text-align: center; margin-top: 1.5rem; padding-top: 1.5rem; border-top:1px solid var(--border-light);">
+          <h3 style="color:var(--primary);">Merci pour votre attention</h3>
         </div>
       </div>
     </section>
