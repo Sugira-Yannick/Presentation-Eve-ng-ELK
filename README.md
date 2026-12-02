@@ -1,2 +1,46 @@
-# Presentation-Eve-ng-ELK
-Exposé sur Eve-ng-ELK
+# Lab EVE-NG et stack ELK
+
+Laboratoire réseau et SOC : topologies émulées sous EVE-NG, routage dynamique FRR, collecte des journaux avec Filebeat, analyse dans Elasticsearch et Kibana, puis rejeu d'une attaque pour vérifier qu'elle est détectée.
+
+**Présentation en ligne :** https://sugira-yannick.github.io/Presentation-Eve-ng-ELK/
+
+## Schéma du laboratoire
+
+![Architecture du laboratoire](images/Diagramme-1-Architecture-Globale-du-Laboratoire.png)
+
+```text
+EVE-NG (Ubuntu, KVM/QEMU)
+  ├── br0  management
+  ├── br1  LAN     routeurs FRR, serveurs Linux / Windows
+  └── br2  WAN
+        │  journaux système et réseau
+        ▼
+Filebeat ──► Elasticsearch ──► Kibana   (conteneurs Docker, déployés par Ansible)
+```
+
+## Contenu de la présentation
+
+| Partie | Sujet |
+|---|---|
+| EVE-NG | architecture interne (KVM, QEMU, bridges Linux), installation, import d'images |
+| Réseau | interfaces et routage dynamique avec FRR |
+| ELK | rôle d'Elasticsearch, Filebeat et Kibana, structure des documents indexés |
+| Déploiement | `docker-compose` pour la stack, playbook Ansible |
+| SOC | scénario d'attaque en plusieurs étapes, alertes, timeline, tableau de bord sécurité |
+
+## Captures
+
+| | |
+|---|---|
+| ![Topologie EVE-NG](images/Capture-Interface-Web-EVE-NG.PNG) | ![FRR](images/Configuration-frr.png) |
+| Interface web EVE-NG | Configuration FRR |
+| ![Dashboard Kibana](images/Capture-Dashboard-s%C3%A9curit%C3%A9-Kibana.PNG) | ![Timeline](images/alerts-page-Timeline-attaque-alertes-dans-Kibana.png) |
+| Tableau de bord sécurité | Timeline de l'attaque dans Kibana |
+
+## Contenu du dépôt
+
+```text
+index.html                    présentation complète
+commandes-images-eve-ng.txt   commandes d'import des images dans EVE-NG
+images/                       schémas, captures et versions .docx de l'exposé
+```
