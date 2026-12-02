@@ -40,7 +40,12 @@ Filebeat ──► Elasticsearch ──► Kibana   (conteneurs Docker, déploy�
 ## Contenu du dépôt
 
 ```text
-index.html                    présentation complète
-commandes-images-eve-ng.txt   commandes d'import des images dans EVE-NG
-images/                       schémas, captures et versions .docx de l'exposé
+index.html                         présentation complète
+docs/commandes-images-eve-ng.txt   commandes d'import des images dans EVE-NG
+docs/expose*.docx                  versions Word de l'exposé (simple, complète, avancée)
+images/                            schémas et captures
 ```
+
+## Licence
+
+Documentation sous licence [CC BY-NC-SA 4.0](LICENSE).
