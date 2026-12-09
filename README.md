@@ -1,3 +1,5 @@
+![Laboratoire EVE-NG et ELK](https://repository-images.githubusercontent.com/1142274913/4dacdc78-d228-4933-9761-175831d75b43)
+
 # Lab EVE-NG et stack ELK
 
 Laboratoire réseau et SOC : topologies émulées sous EVE-NG, routage dynamique FRR, collecte des journaux avec Filebeat, analyse dans Elasticsearch et Kibana, puis rejeu d'une attaque pour vérifier qu'elle est détectée.
