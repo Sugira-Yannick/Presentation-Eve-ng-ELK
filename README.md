@@ -2,7 +2,7 @@
 
 # Lab EVE-NG et stack ELK
 
-Laboratoire réseau et SOC : topologies émulées sous EVE-NG, routage dynamique FRR, collecte des journaux avec Filebeat, analyse dans Elasticsearch et Kibana, puis rejeu d'une attaque pour vérifier qu'elle est détectée.
+Laboratoire réseau et SOC : topologies émulées sous EVE-NG, routage dynamique FRR, collecte des journaux avec Filebeat, analyse dans Elasticsearch et Kibana, puis étude d'une attaque en quatre étapes et des alertes associées.
 
 **Présentation en ligne :** https://sugira-yannick.github.io/Presentation-Eve-ng-ELK/
 
@@ -12,9 +12,9 @@ Laboratoire réseau et SOC : topologies émulées sous EVE-NG, routage dynamique
 
 ```text
 EVE-NG (Ubuntu, KVM/QEMU)
-  ├── br0  management
-  ├── br1  LAN     routeurs FRR, serveurs Linux / Windows
-  └── br2  WAN
+  ├── pnet0  management, relié à eth0
+  ├── vnet   liens entre routeurs, commutateurs, serveurs Linux / Windows
+  └── pnet1 à pnet9  réseaux Cloud
         │  journaux système et réseau
         ▼
 Filebeat ──► Elasticsearch ──► Kibana   (conteneurs Docker, déployés par Ansible)
@@ -28,16 +28,16 @@ Filebeat ──► Elasticsearch ──► Kibana   (conteneurs Docker, déploy�
 | Réseau | interfaces et routage dynamique avec FRR |
 | ELK | rôle d'Elasticsearch, Filebeat et Kibana, structure des documents indexés |
 | Déploiement | `docker-compose` pour la stack, playbook Ansible |
-| SOC | scénario d'attaque en plusieurs étapes, alertes, timeline, tableau de bord sécurité |
+| SOC | scénario d'attaque en plusieurs étapes, traces attendues, règles d'alerte |
 
 ## Captures
 
 | | |
 |---|---|
 | ![Topologie EVE-NG](images/Capture-Interface-Web-EVE-NG.PNG) | ![FRR](images/Configuration-frr.png) |
-| Interface web EVE-NG | Configuration FRR |
-| ![Dashboard Kibana](images/Capture-Dashboard-s%C3%A9curit%C3%A9-Kibana.PNG) | ![Timeline](images/alerts-page-Timeline-attaque-alertes-dans-Kibana.png) |
-| Tableau de bord sécurité | Timeline de l'attaque dans Kibana |
+| Interface web EVE-NG | Table de routage FRR |
+| ![Dashboard Kibana](images/Capture-Dashboard-s%C3%A9curit%C3%A9-Kibana.PNG) | ![Connexions SSH refusées](images/Capture-Dashboard-SOCl.PNG) |
+| Tableaux de bord Filebeat | Connexions SSH refusées dans Kibana |
 
 ## Contenu du dépôt
 

@@ -379,10 +379,7 @@ li {
 
 /* FOOTER */
 footer {
-  position: fixed;
-  bottom: 0;
-  left: 0;
-  right: 0;
+  position: static;
   text-align: center;
   padding: 1rem;
   font-size: 0.9rem;
@@ -435,7 +432,14 @@ tr:hover {
   box-shadow:0 4px 15px rgba(0, 0, 0, 0.1);
 }
 
+html body footer:not(#_):not(#_), html body footer:not(#_):not(#_) p, html body footer:not(#_):not(#_) i {
+  color:#cbd5e1 !important;
+}
+
 .code-block code {
+  display:block;
+  white-space:pre-wrap;
+  text-align:left;
   color:#7dd3fc;
   font-size: 0.95rem;
 }
@@ -839,12 +843,10 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
         <div class="info-box" style="margin-top: 1.5rem;">
           <h4><i class="fas fa-info-circle"></i> Informations clés EVE-NG</h4>
           <p style="color:var(--text-medium);">
-            <strong style="color:var(--text-dark);">Propriétaire/Développeur :</strong> EVE-NG Community & Professional Edition par <strong>Nikolay Korotkiy</strong><br>
-            <strong style="color:var(--text-dark);">Licence :</strong> Communauté (GPL) et Professionnelle (commerciale)<br>
-            <strong style="color:var(--text-dark);">Versions principales :</strong> 
-            <span class="version-badge">Community 5.0</span>
-            <span class="version-badge">Professional 5.0</span>
-            <span class="version-badge">Pro 6.0 (dernière)</span><br>
+            <strong style="color:var(--text-dark);">Éditeur :</strong> EVE-NG Ltd<br>
+            <strong style="color:var(--text-dark);">Licence :</strong> Community gratuite, Professional payante<br>
+            <strong style="color:var(--text-dark);">Version du laboratoire :</strong> 
+            <span class="version-badge">6.2.0-4 Community</span><br>
             <strong style="color:var(--text-dark);">Base système :</strong> Ubuntu Server (18.04/20.04/22.04 LTS)
           </p>
         </div>
@@ -857,7 +859,7 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
         <ul>
           <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Hyperviseur</strong> : KVM fonctionnant sur Ubuntu Server</li>
           <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Virtualisation</strong> : QEMU pour les équipements réseau</li>
-          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Interconnexion</strong> : Bridges Linux (br0, br1, br2...)</li>
+          <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Interconnexion</strong> : Bridges Linux (pnet0 à pnet9)</li>
           <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Interface</strong> : Web (Apache/Nginx) pour administration centralisée</li>
           <li style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Stockage</strong> : LVM pour gestion des images et snapshots</li>
         </ul>
@@ -872,7 +874,7 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
               E -->|Images| F[Routeurs/Switches<br>Cisco/Juniper/Fortinet]
               E -->|Images| G[Serveurs Linux/Windows]
               E -->|Images| H[Pare-feux Palo Alto/CheckPoint]
-              F -->|Réseau| I[Bridges Linux<br>br0, br1, br2...]
+              F -->|Réseau| I[Bridges Linux<br>pnet0 à pnet9]
               G -->|Réseau| I
               H -->|Réseau| I
               I -->|Cloud| J[Réseau Physique]
@@ -910,33 +912,33 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
       </div>
       
       <div class="card card-highlight fade-in">
-        <h3><i class="fas fa-sitemap"></i> 1.2 Architecture technique (Images)</h3>
+        <h3><i class="fas fa-sitemap"></i> 1.2 Architecture technique (captures)</h3>
         
         <img src="images/eve-ng-architecture-interne.png" 
-             alt="Architecture complète EVE-NG"
+             alt="Trois topologies EVE-NG"
              class="clickable-image"
-             onclick="openImageModal('images/eve-ng-architecture-interne.png', 'Architecture EVE-NG', 'Figure 1 : Architecture EVE-NG montrant KVM, QEMU, bridges Linux et interface web')">
+             onclick="openImageModal('images/eve-ng-architecture-interne.png', 'Trois topologies EVE-NG', 'trois topologies du laboratoire dans EVE-NG, dont les sites de Lille et d\'Arras')">
         
         <p style="color:var(--muted); font-size: 0.9rem; text-align: center;">
-          Figure 1 : Architecture EVE-NG montrant KVM, QEMU, bridges Linux et interface web
+          Figure 1 : trois topologies du laboratoire dans EVE-NG, dont les sites de Lille et d'Arras
         </p>
         
         <img src="images/qemu-kvm-pnet-2.png" 
-             alt="Architecture QEMU KVM"
+             alt="Interfaces de l'hôte EVE-NG"
              class="clickable-image"
-             onclick="openImageModal('images/qemu-kvm-images-pnet-2.png', 'Architecture QEMU KVM', 'Figure 2 : Architecture QEMU et KVM dans EVE-NG')">
+             onclick="openImageModal('images/qemu-kvm-pnet-2.png', 'Interfaces de l\'hôte EVE-NG', 'interfaces de l\'hôte : eth0 rattachée au pont pnet0, en 192.168.5.2/29')">
         
         <p style="color:var(--muted); font-size: 0.9rem; text-align: center;">
-          Figure 2 : Architecture QEMU et KVM dans EVE-NG
+          Figure 2 : interfaces de l'hôte : eth0 rattachée au pont pnet0, en 192.168.5.2/29
         </p>
         
         <img src="images/qemu-kvm-pnet-1.png" 
-             alt="Images réseau EVE-NG"
+             alt="Processus QEMU et ponts Linux"
              class="clickable-image"
-             onclick="openImageModal('images/qemu-kvm-images-pnet-1.png', 'Images réseau EVE-NG', 'Figure 3 : Images réseau et configuration dans EVE-NG')">
+             onclick="openImageModal('images/qemu-kvm-pnet-1.png', 'Processus QEMU et ponts Linux', 'processus QEMU accéléré par KVM, puis liste des ponts Linux (brctl show)')">
         
         <p style="color:var(--muted); font-size: 0.9rem; text-align: center;">
-          Figure 3 : Images réseau et configuration dans EVE-NG
+          Figure 3 : processus QEMU accéléré par KVM, puis liste des ponts Linux (brctl show)
         </p>
       </div>
       
@@ -963,6 +965,7 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
       <div class="card fade-in">
         <h3><i class="fas fa-star"></i> 1.3 Fonctionnalités avancées</h3>
         
+        <div style="overflow-x:auto;">
         <table>
           <thead>
             <tr>
@@ -999,30 +1002,31 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
             </tr>
           </tbody>
         </table>
+        </div>
         
         <div class="card card-highlight fade-in">
           <h3><i class="fas fa-sitemap"></i> Interface Web EVE-NG (Dashboard)</h3>
           
-          <img src="images/Capture-Interface-Web-EVE-NG.png" 
-               alt="Interface Web EVE-NG"
+          <img src="images/Capture-Interface-Web-EVE-NG.PNG" 
+               alt="Topologie du site de Lille dans EVE-NG"
                class="clickable-image"
-               onclick="openImageModal('images/Capture-Interface-Web-EVE-NG.png', 'Interface Web EVE-NG', 'Vue d\'ensemble des topologies et nœuds')">
+               onclick="openImageModal('images/Capture-Interface-Web-EVE-NG.PNG', 'Topologie du site de Lille dans EVE-NG', 'topologie du site de Lille dans l\'interface web')">
           
           <p style="color:var(--muted); font-size: 0.9rem; text-align: center;">
-            Figure 1 : Vue d'ensemble des topologies et nœuds
+            Figure 1 : topologie du site de Lille dans l'interface web
           </p>
         </div>
         
         <div class="card card-highlight fade-in">
           <h3><i class="fas fa-sitemap"></i> Console d'accès aux équipements</h3>
           
-          <img src="images/Capture-Console-acces-aux-equipements.png" 
-               alt="Console accès équipements"
+          <img src="images/Capture-Console-acces-aux-equipements.PNG" 
+               alt="Consoles des équipements"
                class="clickable-image"
-               onclick="openImageModal('images/Capture-Console-acces-aux-equipements.png', 'Console accès équipements', 'Accès Telnet/SSH via navigateur')">
+               onclick="openImageModal('images/Capture-Console-acces-aux-equipements.PNG', 'Consoles des équipements', 'console du commutateur MLS-Dist-Lille et écran du serveur SRV-PDC')">
           
           <p style="color:var(--muted); font-size: 0.9rem; text-align: center;">
-            Figure 2 : Accès Telnet/SSH via navigateur
+            Figure 2 : console du commutateur MLS-Dist-Lille et écran du serveur SRV-PDC
           </p>
         </div>
       </div>
@@ -1054,14 +1058,6 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
           <p><i class="fas fa-exclamation-triangle" style="color:var(--danger);"></i> <strong style="color:var(--text-dark);">Important :</strong> Toutes les activités malveillantes sont confinées au laboratoire, sans impact sur les systèmes de production.</p>
         </div>
         
-        <div class="image-placeholder">
-          <img src="images/placeholder.jpg" 
-               alt="Test de règles firewall dans EVE-NG" 
-               class="placeholder-image"
-               onclick="openImageModal('images/placeholder.jpg', 'Test de règles firewall', 'Validation des politiques de sécurité entre zones')">
-          <p>Capture – Test de règles firewall dans EVE-NG</p>
-          <small>Validation des politiques de sécurité entre zones</small>
-        </div>
       </div>
     </section>
     
@@ -1096,12 +1092,12 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
           <h3><i class="fas fa-sitemap"></i>Installation EVE-NG Community</h3>
           
           <img src="images/Capture-Installation-EVE-NG-Community.jpg" 
-               alt="Installation EVE-NG Community"
+               alt="Installation d'Ubuntu Server"
                class="clickable-image"
-               onclick="openImageModal('images/Capture-Installation-EVE-NG-Community.jpg', 'Installation EVE-NG', 'Installation Bare-metal sur Ubuntu Server')">
+               onclick="openImageModal('images/Capture-Installation-EVE-NG-Community.jpg', 'Installation d\'Ubuntu Server', 'choix de la langue pendant l\'installation d\'Ubuntu Server, base d\'EVE-NG')">
           
           <p style="color:var(--muted); font-size: 0.9rem; text-align: center;">
-            Figure 1 : Installation Bare-metal sur Ubuntu Server
+            Figure 1 : choix de la langue pendant l'installation d'Ubuntu Server, base d'EVE-NG
           </p>
         </div>
       </div>
@@ -1110,45 +1106,45 @@ code,pre,kbd,samp{font-family:"JetBrains Mono",ui-monospace,Consolas,monospace!i
         <h3><i class="fas fa-sliders-h"></i> 2.2 Déploiement et configuration</h3>
         
         <div class="code-block">
-          <code>
-# Téléchargement et installation<br>
-wget -O - https://www.eve-ng.net/keys/eve-ng-apt-key.gpg | apt-key add -<br>
-echo "deb https://www.eve-ng.net/repo debian main" > /etc/apt/sources.list.d/eve-ng.list<br>
-apt update<br>
-apt install eve-ng<br><br>
-# Configuration réseau<br>
-nano /etc/network/interfaces<br>
-# Ajouter bridges : br0 (management), br1 (LAN), br2 (WAN)<br><br>
-# Accès Web<br>
-https://[IP_EVE-NG]
-          </code>
+          <code># Téléchargement et installation
+wget -O - https://www.eve-ng.net/keys/eve-ng-apt-key.gpg | apt-key add -
+echo "deb https://www.eve-ng.net/repo debian main" > /etc/apt/sources.list.d/eve-ng.list
+apt update
+apt install eve-ng
+
+# Configuration réseau
+nano /etc/network/interfaces
+# pnet0 : management, relié à eth0 ; pnet1 à pnet9 : réseaux Cloud
+
+# Accès Web
+https://[IP_EVE-NG]</code>
         </div>
         
         <div class="image-placeholder">
           <img src="images/Connexion.png" 
                alt="Interface Web EVE-NG" 
                class="placeholder-image"
-               onclick="openImageModal('images/placeholder.jpg', 'Interface Web EVE-NG', 'Dashboard principal avec topologies et nœuds')">
-          <p>Capture – Interface Web EVE-NG</p>
-          <small>Dashboard principal interface de connexion</small>
+               onclick="openImageModal('images/Connexion.png', 'Interface Web EVE-NG', 'Page de connexion, version 6.2.0-4 Community')">
+          <p>Capture – Connexion à EVE-NG</p>
+          <small>Page de connexion, version 6.2.0-4 Community</small>
         </div>
         
         <div class="capture-grid" style="margin-top: 1.5rem;">
           <div class="image-placeholder">
             <img src="images/Reseaux.png" 
-                 alt="Configuration des bridges réseau" 
+                 alt="Ajout d'un réseau dans EVE-NG" 
                  class="placeholder-image"
-                 onclick="openImageModal('images/placeholder.jpg', 'Configuration bridges', 'Fichier /etc/network/interfaces avec bridges')">
-            <p>Capture – Configuration des bridges réseau</p>
-            <small>Fichier /etc/network/interfaces avec bridges</small>
+                 onclick="openImageModal('images/Reseaux.png', 'Ajout d\'un réseau dans EVE-NG', 'Choix du type : pont interne, Management (Cloud0) ou Cloud1 à Cloud9')">
+            <p>Capture – Ajout d'un réseau</p>
+            <small>Choix du type : pont interne, Management (Cloud0) ou Cloud1 à Cloud9</small>
           </div>
           <div class="image-placeholder">
             <img src="images/ishare2.png" 
-                 alt="Gestion des images EVE-NG" 
+                 alt="Recherche d'images avec ishare2" 
                  class="placeholder-image"
-                 onclick="openImageModal('images/placeholder.jpg', 'Gestion images', 'Upload d\'images IOS/IOS-XE/IOS-XR')">
-            <p>Capture – Gestion des images EVE-NG</p>
-            <small>Upload d'images IOS/IOS-XE/IOS-XR</small>
+                 onclick="openImageModal('images/ishare2.png', 'Recherche d\'images avec ishare2', 'Images disponibles pour le mot « linux », avec ishare2')">
+            <p>Capture – Recherche d'images</p>
+            <small>Images disponibles pour le mot « linux », avec ishare2</small>
           </div>
         </div>
       </div>
@@ -1236,37 +1232,27 @@ https://[IP_EVE-NG]
           </ul>
         </div>
         
-        <div class="image-placeholder">
-          <img src="images/placeholder.jpg" 
-               alt="Logs de fonctionnement EVE-NG" 
-               class="placeholder-image"
-               onclick="openImageModal('images/placeholder.jpg', 'Logs EVE-NG', '/var/log/nginx/access.log et /opt/unetlab/logs/')">
-          <p>Capture – Logs de fonctionnement EVE-NG</p>
-          <small>/var/log/nginx/access.log et /opt/unetlab/logs/</small>
-        </div>
       </div>
       
       <div class="card card-highlight fade-in">
         <h3><i class="fas fa-hdd"></i> Structure des répertoires EVE-NG</h3>
         
         <div class="code-block">
-          <code>
-/opt/unetlab/                    # Installation principale<br>
-├── addons/                      # Images des équipements<br>
-│   ├── qemu/                    # Images QEMU<br>
-│   │   ├── linux-ubuntu-22.04/  # Ubuntu Server<br>
-│   │   ├── cisco-iou-l3/        # Routeurs Cisco IOU<br>
-│   │   └── fortigate-7.0/       # FortiGate VM<br>
-│   └── dynamips/                # Images Dynamips (ancien)<br>
-├── html/                        # Interface web<br>
-├── tmp/                         # Labs en cours d'exécution<br>
-│   └── 0/                       # ID utilisateur<br>
-│       └── lab-unique-id/       # Lab spécifique<br>
-│           ├── __lab_files/     # Fichiers de configuration<br>
-│           └── __virtmem/       # Mémoire des VMs<br>
-├── logs/                        # Logs d'activité<br>
-└── scripts/                     # Scripts système
-          </code>
+          <code>/opt/unetlab/                    # Installation principale
+├── addons/                      # Images des équipements
+│   ├── qemu/                    # Images QEMU
+│   │   ├── linux-ubuntu-22.04/  # Ubuntu Server
+│   │   ├── cisco-iou-l3/        # Routeurs Cisco IOU
+│   │   └── fortigate-7.0/       # FortiGate VM
+│   └── dynamips/                # Images Dynamips (ancien)
+├── html/                        # Interface web
+├── tmp/                         # Labs en cours d'exécution
+│   └── 0/                       # ID utilisateur
+│       └── lab-unique-id/       # Lab spécifique
+│           ├── __lab_files/     # Fichiers de configuration
+│           └── __virtmem/       # Mémoire des VMs
+├── logs/                        # Logs d'activité
+└── scripts/                     # Scripts système</code>
         </div>
         
         <p style="color:var(--text-medium); margin-top: 1rem;">
@@ -1290,51 +1276,44 @@ https://[IP_EVE-NG]
         </ul>
         
         <div class="image-placeholder">
-          <img src="images/equipements.png" 
-               alt="Topologie réseau dans EVE-NG" 
+          <img src="images/equipements.PNG" 
+               alt="Laboratoire Windows et Linux" 
                class="placeholder-image"
-               onclick="openImageModal('images/placeholder.jpg', 'Topologie réseau', 'Schéma montrant les interconnexions entre équipements')">
-          <p>Capture – Topologie réseau dans EVE-NG</p>
-          <small>Schéma montrant les interconnexions entre équipements</small>
+               onclick="openImageModal('images/equipements.PNG', 'Laboratoire Windows et Linux', 'Domaine afci.local : deux contrôleurs, deux postes et un serveur Linux sur le même réseau')">
+          <p>Capture – Laboratoire Windows et Linux</p>
+          <small>Domaine afci.local : deux contrôleurs, deux postes et un serveur Linux sur le même réseau</small>
         </div>
       </div>
       
       <div class="card card-highlight fade-in">
         <h3><i class="fas fa-exchange-alt"></i> 3.2 Routage FRR (Free Range Routing)</h3>
-        <p style="color:var(--text-medium);">FRR est une suite de routage open-source intégrée dans EVE-NG :</p>
+        <p style="color:var(--text-medium);">FRR est une suite de routage open source, installée ici sur l'hôte EVE-NG. Elle échange ses routes avec les routeurs du laboratoire en RIP :</p>
         
         <div class="capture-grid">
           <div class="capture-item">
-            <h4><i class="fas fa-sync-alt"></i> OSPF</h4>
-            <p style="color:var(--text-medium);">Routage interne (Area 0, redistribution)</p>
+            <h4><i class="fas fa-sync-alt"></i> RIP, utilisé au laboratoire</h4>
+            <p style="color:var(--text-medium);">Annonces limitées à l'interface pnet0, route par défaut redistribuée</p>
             <div class="code-block" style="margin-top: 0.5rem; font-size: 0.8rem;">
-              <code>
-router ospf<br>
- network 10.0.0.0/8 area 0<br>
- redistribute connected
-              </code>
+              <code>router rip
+ default-information originate
+ network 192.168.5.0/29
+ passive-interface default
+ no passive-interface pnet0</code>
             </div>
           </div>
           <div class="capture-item">
-            <h4><i class="fas fa-globe"></i> BGP</h4>
-            <p style="color:var(--text-medium);">Routage externe (AS, neighbors, policies)</p>
-            <div class="code-block" style="margin-top: 0.5rem; font-size: 0.8rem;">
-              <code>
-router bgp 65001<br>
- neighbor 10.0.0.2 remote-as 65002<br>
- network 192.168.1.0/24
-              </code>
-            </div>
+            <h4><i class="fas fa-globe"></i> OSPF et BGP</h4>
+            <p style="color:var(--text-medium);">Également pris en charge par FRR, non utilisés dans ce laboratoire. OSPF convient au routage interne d'un réseau plus grand, BGP aux échanges entre opérateurs.</p>
           </div>
         </div>
         
         <div class="image-placeholder">
           <img src="images/Configuration-frr.png" 
-               alt="Configuration FRR complète" 
+               alt="Table de routage FRR" 
                class="placeholder-image"
-               onclick="openImageModal('images/placeholder.jpg', 'Configuration FRR', 'Fichier /etc/frr/frr.conf avec OSPF et BGP')">
-          <p>Capture – Configuration FRR complète</p>
-          <small>Fichier /etc/frr/frr.conf avec OSPF et BGP</small>
+               onclick="openImageModal('images/Configuration-frr.png', 'Table de routage FRR', 'Routes apprises par RIP sur l\'hôte EVE-NG (commande show ip route)')">
+          <p>Capture – Table de routage FRR</p>
+          <small>Routes apprises par RIP sur l'hôte EVE-NG (commande show ip route)</small>
         </div>
       </div>
     </section>
@@ -1345,7 +1324,7 @@ router bgp 65001<br>
       
       <div class="card fade-in">
         <h3><i class="fas fa-layer-group"></i> 4.1 Présentation du Stack ELK</h3>
-        <p style="color:var(--text-medium);">Le Stack ELK est une solution <strong style="color:var(--text-dark);">open-source</strong> de collecte, d'indexation et de visualisation des logs. Il constitue la base de nombreux SIEM modernes.</p>
+        <p style="color:var(--text-medium);">Le Stack ELK est une solution de collecte, d'indexation et de visualisation des logs. Il constitue la base de nombreux SIEM modernes.</p>
         
         <div class="capture-grid">
           <div class="capture-item" style="background:rgba(56, 189, 248, 0.05);">
@@ -1368,11 +1347,11 @@ router bgp 65001<br>
           <h4><i class="fas fa-info-circle"></i> Informations clés Elastic Stack</h4>
           <p style="color:var(--text-medium);">
             <strong style="color:var(--text-dark);">Éditeur :</strong> Elastic N.V. (anciennement Elasticsearch BV)<br>
-            <strong style="color:var(--text-dark);">Licence :</strong> Elastic License (source disponible) + SSPL<br>
-            <strong style="color:var(--text-dark);">Version actuelle :</strong> 
-            <span class="version-badge elastic-badge">Elasticsearch 8.12</span>
-            <span class="version-badge kibana-badge">Kibana 8.12</span>
-            <span class="version-badge filebeat-badge">Filebeat 8.12</span><br>
+            <strong style="color:var(--text-dark);">Licence :</strong> AGPLv3 (ajoutée en 2024), SSPL ou Elastic License 2.0, au choix<br>
+            <strong style="color:var(--text-dark);">Versions du laboratoire :</strong> 
+            <span class="version-badge elastic-badge">Elasticsearch 8.12 (Docker)</span>
+            <span class="version-badge kibana-badge">Kibana 8.12 (Docker)</span>
+            <span class="version-badge filebeat-badge">Filebeat 8.18 à 8.19</span><br>
             <strong style="color:var(--text-dark);">Alternatives open-source :</strong> OpenSearch (fork d'Elasticsearch 7.10)
           </p>
         </div>
@@ -1464,16 +1443,16 @@ router bgp 65001<br>
               style F fill:#f3e5f5,stroke:#7b1fa2
               style K fill:#ffebee,stroke:#d32f2f
           </div>
-          <p style="color:var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 3 : Architecture cluster Elasticsearch</p>
+          <p style="color:var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">Diagramme 3 : Architecture d'un cluster Elasticsearch de production. Le laboratoire utilise un seul nœud.</p>
         </div>
         
         <div class="image-placeholder">
           <img src="images/Capture-Cluster.PNG" 
-               alt="Cluster Elasticsearch" 
+               alt="Événements reçus dans filebeat-*" 
                class="placeholder-image"
-               onclick="openImageModal('images/placeholder.jpg', 'Cluster Elasticsearch', '3 nœuds avec rôles séparés (master, data, ingest)')">
-          <p>Capture – Cluster Elasticsearch</p>
-          <small>3 nœuds avec rôles séparés (master, data, ingest)</small>
+               onclick="openImageModal('images/Capture-Cluster.PNG', 'Événements reçus dans filebeat-*', 'Vue filebeat-* dans Kibana : 46 événements en 15 minutes')">
+          <p>Capture – Événements reçus par Elasticsearch</p>
+          <small>Vue filebeat-* dans Kibana : 46 événements en 15 minutes</small>
         </div>
       </div>
       
@@ -1482,21 +1461,22 @@ router bgp 65001<br>
         <p style="color:var(--text-medium);"><strong style="color:var(--text-dark);">Filebeat</strong> est un agent léger installé sur les machines supervisées.</p>
         
         <div class="code-block">
-          <code>
-# Configuration filebeat.yml<br>
-filebeat.inputs:<br>
-- type: log<br>
-  enabled: true<br>
-  paths:<br>
-    - /var/log/*.log<br>
-    - /var/log/syslog<br><br>
-output.elasticsearch:<br>
-  hosts: ["10.0.0.10:9200"]<br>
-  username: "elastic"<br>
-  password: "changeme"<br><br>
-setup.kibana:<br>
-  host: "10.0.0.10:5601"
-          </code>
+          <code># Configuration filebeat.yml
+filebeat.inputs:
+- type: filestream
+  id: journaux-systeme
+  enabled: true
+  paths:
+    - /var/log/*.log
+    - /var/log/syslog
+
+output.elasticsearch:
+  hosts: ["10.0.0.10:9200"]
+  username: "elastic"
+  password: "changeme"
+
+setup.kibana:
+  host: "10.0.0.10:5601"</code>
         </div>
         
         <div class="info-box" style="margin-top: 1.5rem;">
@@ -1511,12 +1491,12 @@ setup.kibana:<br>
         </div>
         
         <div class="image-placeholder">
-          <img src="images/Capture-Configuration-filebeat.yml-1.PNG" 
+          <img src="images/Capture-Configuration-filebeat.yml-2.PNG" 
                alt="Configuration filebeat.yml" 
                class="placeholder-image"
-               onclick="openImageModal('images/placeholder.jpg', 'Configuration Filebeat', 'Fichier de configuration complet avec modules activés')">
+               onclick="openImageModal('images/Capture-Configuration-filebeat.yml-2.PNG', 'Configuration filebeat.yml', 'Sortie Elasticsearch en HTTPS, mot de passe masqué')">
           <p>Capture – Configuration filebeat.yml</p>
-          <small>Fichier de configuration complet avec modules activés</small>
+          <small>Sortie Elasticsearch en HTTPS, mot de passe masqué</small>
         </div>
         
         <div style="margin-top: 1.5rem;">
@@ -1619,12 +1599,12 @@ setup.kibana:<br>
         </div>
         
         <div class="image-placeholder" style="min-height: 300px; margin-top: 1.5rem;">
-          <img src="images/Capture-Dashboard-SOC-en-temps-réel.PNG" 
-               alt="Dashboard sécurité Kibana" 
+          <img src="images/Capture-Dashboard-sécurité-Kibana.PNG" 
+               alt="Tableaux de bord Filebeat dans Kibana" 
                class="placeholder-image"
-               onclick="openImageModal('images/placeholder.jpg', 'Dashboard sécurité Kibana', 'Vue SOC avec cartes de flux, événements, top sources/destinations')">
-          <p>Capture – Dashboard sécurité Kibana</p>
-          <small>Vue SOC avec cartes de flux, événements, top sources/destinations</small>
+               onclick="openImageModal('images/Capture-Dashboard-sécurité-Kibana.PNG', 'Tableaux de bord Filebeat dans Kibana', 'Tableaux fournis par les modules Filebeat : CEF, Suricata, Netflow')">
+          <p>Capture – Tableaux de bord Filebeat</p>
+          <small>Tableaux fournis par les modules Filebeat : CEF, Suricata, Netflow</small>
         </div>
         
         <div class="capture-grid" style="margin-top: 1.5rem;">
@@ -1632,17 +1612,17 @@ setup.kibana:<br>
             <img src="images/Capture-Kibana-Maps.PNG" 
                  alt="Kibana Maps" 
                  class="placeholder-image"
-                 onclick="openImageModal('images/placeholder.jpg', 'Kibana Maps', 'Visualisation géographique des événements')">
+                 onclick="openImageModal('images/Capture-Kibana-Maps.PNG', 'Kibana Maps', 'Cartes fournies par les modules Filebeat')">
             <p>Capture – Kibana Maps</p>
-            <small>Visualisation géographique des événements</small>
+            <small>Cartes fournies par les modules Filebeat</small>
           </div>
           <div class="image-placeholder">
             <img src="images/Capture-Machine-Learning-Kibana.PNG" 
-                 alt="Machine Learning Kibana" 
+                 alt="Data Visualizer dans Kibana" 
                  class="placeholder-image"
-                 onclick="openImageModal('images/placeholder.jpg', 'Machine Learning Kibana', 'Détection d\'anomalies dans les logs')">
-            <p>Capture – Machine Learning Kibana</p>
-            <small>Détection d'anomalies dans les logs</small>
+                 onclick="openImageModal('images/Capture-Machine-Learning-Kibana.PNG', 'Data Visualizer dans Kibana', 'Exploration des événements SSH : champs remplis et valeurs distinctes')">
+            <p>Capture – Data Visualizer</p>
+            <small>Exploration des événements SSH : champs remplis et valeurs distinctes</small>
           </div>
         </div>
       </div>
@@ -1713,49 +1693,40 @@ setup.kibana:<br>
           </p>
         </div>
         
-        <div class="image-placeholder">
-          <img src="images/placeholder.jpg" 
-               alt="Monitoring performance ELK" 
-               class="placeholder-image"
-               onclick="openImageModal('images/placeholder.jpg', 'Monitoring ELK', 'Stack Monitoring dans Kibana : santé cluster, débit indexation, latence')">
-          <p>Capture – Monitoring performance ELK</p>
-          <small>Stack Monitoring dans Kibana : santé cluster, débit indexation, latence</small>
-        </div>
       </div>
       
       <div class="card card-highlight fade-in">
         <h3><i class="fas fa-database"></i> Structure des données Elasticsearch</h3>
         
         <div class="code-block">
-          <code>
-# Document JSON typique dans Elasticsearch<br>
-{<br>
-  "@timestamp": "2025-01-15T10:30:45.123Z",<br>
-  "message": "Failed password for invalid user admin from 192.168.1.100",<br>
-  "host": {<br>
-    "name": "webserver-01",<br>
-    "ip": "10.0.1.10"<br>
-  },<br>
-  "source": {<br>
-    "ip": "192.168.1.100",<br>
-    "port": 54322<br>
-  },<br>
-  "event": {<br>
-    "module": "system",<br>
-    "dataset": "system.auth",<br>
-    "severity": 3,<br>
-    "action": "user_login"<br>
-  },<br>
-  "tags": ["security", "authentication_failed", "brute_force"]<br>
-}<br><br>
-# Mapping du champ "source.ip"<br>
-"source.ip": {<br>
-  "type": "ip",<br>
-  "fields": {<br>
-    "keyword": { "type": "keyword", "ignore_above": 256 }<br>
-  }<br>
+          <code># Document JSON typique dans Elasticsearch
+{
+  "@timestamp": "2025-01-15T10:30:45.123Z",
+  "message": "Failed password for invalid user admin from 192.168.1.100",
+  "host": {
+    "name": "webserver-01",
+    "ip": "10.0.1.10"
+  },
+  "source": {
+    "ip": "192.168.1.100",
+    "port": 54322
+  },
+  "event": {
+    "module": "system",
+    "dataset": "system.auth",
+    "severity": 3,
+    "action": "user_login"
+  },
+  "tags": ["security", "authentication_failed", "brute_force"]
 }
-          </code>
+
+# Mapping du champ "source.ip"
+"source.ip": {
+  "type": "ip",
+  "fields": {
+    "keyword": { "type": "keyword", "ignore_above": 256 }
+  }
+}</code>
         </div>
         
         <p style="color:var(--text-medium); margin-top: 1rem;">
@@ -1769,45 +1740,37 @@ setup.kibana:<br>
       <h2><i class="fab fa-docker"></i> 5. Déploiement ELK avec Docker</h2>
       
       <div class="card fade-in">
-        <p style="color:var(--text-medium);">Docker permet un déploiement rapide, isolé et reproductible d'Elasticsearch, Filebeat et Kibana.</p>
+        <p style="color:var(--text-medium);">Docker permet un déploiement rapide, isolé et reproductible d'Elasticsearch et de Kibana. Filebeat s'installe sur chaque machine surveillée. La composition ci-dessous démarre sans authentification : elle convient à un essai isolé, la sécurité doit être activée avant tout autre usage.</p>
         
         <div class="code-block">
-          <code>
-# docker-compose.yml<br>
-version: '3.8'<br>
-services:<br>
-  elasticsearch:<br>
-    image: elasticsearch:8.12.0<br>
-    container_name: elasticsearch<br>
-    environment:<br>
-      - discovery.type=single-node<br>
-      - ES_JAVA_OPTS=-Xms2g -Xmx2g<br>
-      - xpack.security.enabled=false<br>
-    ports:<br>
-      - "9200:9200"<br>
-    volumes:<br>
-      - es_data:/usr/share/elasticsearch/data<br><br>
-  kibana:<br>
-    image: kibana:8.12.0<br>
-    container_name: kibana<br>
-    ports:<br>
-      - "5601:5601"<br>
-    depends_on:<br>
-      - elasticsearch<br><br>
-volumes:<br>
-  es_data:<br>
-    driver: local
-          </code>
+          <code># docker-compose.yml
+version: '3.8'
+services:
+  elasticsearch:
+    image: elasticsearch:8.12.0
+    container_name: elasticsearch
+    environment:
+      - discovery.type=single-node
+      - ES_JAVA_OPTS=-Xms2g -Xmx2g
+      - xpack.security.enabled=false
+    ports:
+      - "9200:9200"
+    volumes:
+      - es_data:/usr/share/elasticsearch/data
+
+  kibana:
+    image: kibana:8.12.0
+    container_name: kibana
+    ports:
+      - "5601:5601"
+    depends_on:
+      - elasticsearch
+
+volumes:
+  es_data:
+    driver: local</code>
         </div>
         
-        <div class="image-placeholder">
-          <img src="images/Capture-Conteneurs.png" 
-               alt="Conteneurs ELK en fonctionnement" 
-               class="placeholder-image"
-               onclick="openImageModal('images/placeholder.jpg', 'Conteneurs ELK', 'Output de \'docker ps\' montrant les 3 conteneurs')">
-          <p>Capture – Conteneurs ELK en fonctionnement</p>
-          <small>Output de 'docker ps' montrant les 3 conteneurs</small>
-        </div>
       </div>
     </section>
     
@@ -1819,42 +1782,35 @@ volumes:<br>
         <p style="color:var(--text-medium);">Ansible permet l'installation et configuration automatique du stack ELK et des machines du laboratoire.</p>
         
         <div class="code-block">
-          <code>
-# playbook-elk.yml<br>
-- name: Déployer ELK Stack<br>
-  hosts: elk_servers<br>
-  become: yes<br>
-  tasks:<br>
-    - name: Installer Docker<br>
-      apt:<br>
-        name: docker.io<br>
-        state: present<br><br>
-    - name: Installer Docker Compose<br>
-      get_url:<br>
-        url: https://github.com/docker/compose/releases/download/v2.23.0/docker-compose-linux-x86_64<br>
-        dest: /usr/local/bin/docker-compose<br>
-        mode: '0755'<br><br>
-    - name: Déployer ELK avec Docker Compose<br>
-      copy:<br>
-        src: docker-compose.yml<br>
-        dest: /opt/elk/<br>
-      notify: Start ELK services<br><br>
-  handlers:<br>
-    - name: Start ELK services<br>
-      command: docker-compose up -d<br>
-      args:<br>
-        chdir: /opt/elk
-          </code>
+          <code># playbook-elk.yml
+- name: Déployer ELK Stack
+  hosts: elk_servers
+  become: yes
+  tasks:
+    - name: Installer Docker
+      apt:
+        name: docker.io
+        state: present
+
+    - name: Installer Docker Compose
+      get_url:
+        url: https://github.com/docker/compose/releases/download/v2.23.0/docker-compose-linux-x86_64
+        dest: /usr/local/bin/docker-compose
+        mode: '0755'
+
+    - name: Déployer ELK avec Docker Compose
+      copy:
+        src: docker-compose.yml
+        dest: /opt/elk/
+      notify: Start ELK services
+
+  handlers:
+    - name: Start ELK services
+      command: docker-compose up -d
+      args:
+        chdir: /opt/elk</code>
         </div>
         
-        <div class="image-placeholder">
-          <img src="images/placeholder.jpg" 
-               alt="Exécution du Playbook Ansible" 
-               class="placeholder-image"
-               onclick="openImageModal('images/placeholder.jpg', 'Playbook Ansible', 'Output montrant les tâches réussies')">
-          <p>Capture – Exécution du Playbook Ansible</p>
-          <small>Output montrant les tâches réussies</small>
-        </div>
       </div>
     </section>
     
@@ -1953,11 +1909,11 @@ volumes:<br>
         
         <div class="image-placeholder" style="min-height: 250px;">
           <img src="images/Capture-Schéma-global-du-laboratoire.jpg" 
-               alt="Schéma global du laboratoire" 
+               alt="Topologies du laboratoire" 
                class="placeholder-image"
-               onclick="openImageModal('images/placeholder.jpg', 'Schéma laboratoire', 'Architecture complète montrant tous les composants interconnectés')">
-          <p>Capture – Schéma global du laboratoire</p>
-          <small>Architecture complète montrant tous les composants interconnectés</small>
+               onclick="openImageModal('images/Capture-Schéma-global-du-laboratoire.jpg', 'Topologies du laboratoire', 'Site de Lille, maquette pfSense et Cisco, site d\'Arras')">
+          <p>Capture – Topologies du laboratoire</p>
+          <small>Site de Lille, maquette pfSense et Cisco, site d'Arras</small>
         </div>
       </div>
     </section>
@@ -2003,33 +1959,21 @@ volumes:<br>
           </div>
         </div>
         
-        <div class="image-placeholder" style="min-height: 250px;">
-          <img src="images/alerts-page-Timeline-attaque-alertes-dans-Kibana.png" 
-               alt="Timeline attaque & alertes dans Kibana" 
-               class="placeholder-image"
-               onclick="openImageModal('images/placeholder.jpg', 'Timeline attaque', 'Visualisation des événements dans le temps avec alertes déclenchées')">
-          <p>Timeline attaque & alertes dans Kibana</p>
-          <small>Visualisation des événements dans le temps avec alertes déclenchées</small>
+        <h4>Traces attendues à chaque étape</h4>
+        <div style="overflow-x:auto;">
+        <table>
+          <thead>
+            <tr><th>Étape</th><th>Trace</th><th>Source</th><th>Alerte</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Reconnaissance</td><td>Refus du pare-feu et flux très courts</td><td>Pare-feu, Suricata ou NetFlow</td><td>Règle 2</td></tr>
+            <tr><td>Force brute SSH</td><td>Lignes « Failed password » répétées</td><td>Journaux du serveur, lus par Filebeat</td><td>Règle 1</td></tr>
+            <tr><td>Mouvement latéral</td><td>Connexions réussies à une heure ou depuis une origine inhabituelle</td><td>Journaux d'authentification</td><td>Règle 4</td></tr>
+            <tr><td>Exfiltration</td><td>Volume sortant supérieur à la normale</td><td>NetFlow ou pare-feu</td><td>Règle 3</td></tr>
+          </tbody>
+        </table>
         </div>
         
-        <div class="capture-grid" style="margin-top: 1.5rem;">
-          <div class="image-placeholder">
-            <img src="images/placeholder.jpg" 
-                 alt="Logs Nmap dans Elasticsearch" 
-                 class="placeholder-image"
-                 onclick="openImageModal('images/placeholder.jpg', 'Logs Nmap', 'Requête KQL pour détecter les scans de ports')">
-            <p>Capture – Logs Nmap dans Elasticsearch</p>
-            <small>Requête KQL pour détecter les scans de ports</small>
-          </div>
-          <div class="image-placeholder">
-            <img src="images/placeholder.jpg" 
-                 alt="Tentatives SSH failed" 
-                 class="placeholder-image"
-                 onclick="openImageModal('images/placeholder.jpg', 'Tentatives SSH', 'Graphique des échecs d\'authentification par IP source')">
-            <p>Capture – Tentatives SSH failed</p>
-            <small>Graphique des échecs d'authentification par IP source</small>
-          </div>
-        </div>
       </div>
     </section>
     
@@ -2065,32 +2009,14 @@ volumes:<br>
         </div>
         
         <div class="image-placeholder" style="min-height: 300px;">
-          <img src="images/Capture-Dashboard-SOCl.png" 
-               alt="Dashboard SOC en temps réel" 
+          <img src="images/Capture-Dashboard-SOCl.PNG" 
+               alt="Connexions SSH refusées dans Kibana" 
                class="placeholder-image"
-               onclick="openImageModal('images/placeholder.jpg', 'Dashboard SOC', 'Kibana montrant les alertes déclenchées pendant l\'attaque')">
-          <p>Capture – Dashboard SOC en temps réel</p>
-          <small>Kibana montrant les alertes déclenchées pendant l'attaque</small>
+               onclick="openImageModal('images/Capture-Dashboard-SOCl.PNG', 'Connexions SSH refusées dans Kibana', 'Recherche event.outcome: failure dans Kibana, sur un an : 4 événements ssh_login')">
+          <p>Capture – Connexions SSH refusées</p>
+          <small>Recherche event.outcome: failure dans Kibana, sur un an : 4 événements ssh_login</small>
         </div>
         
-        <div class="capture-grid" style="margin-top: 1.5rem;">
-          <div class="image-placeholder">
-            <img src="images/placeholder.jpg" 
-                 alt="Visualisation des logs réseau" 
-                 class="placeholder-image"
-                 onclick="openImageModal('images/placeholder.jpg', 'Visualisation logs réseau', 'Top protocols, top talkers, flux par heure')">
-            <p>Capture – Visualisation des logs réseau</p>
-            <small>Top protocols, top talkers, flux par heure</small>
-          </div>
-          <div class="image-placeholder">
-            <img src="images/placeholder.jpg" 
-                 alt="Carte géographique des attaques" 
-                 class="placeholder-image"
-                 onclick="openImageModal('images/placeholder.jpg', 'Carte attaques', 'Localisation des IPs sources d\'attaques')">
-            <p>Capture – Carte géographique des attaques</p>
-            <small>Localisation des IPs sources d'attaques</small>
-          </div>
-        </div>
       </div>
     </section>
     
@@ -2189,7 +2115,11 @@ mermaid.initialize({
     primaryTextColor: '#1e293b',
     lineColor: '#38bdf8',
     secondaryColor: '#e0f2fe',
-    tertiaryColor: '#fef3c7'
+    tertiaryColor: '#fef3c7',
+    signalColor: '#38bdf8',
+    signalTextColor: '#e2e8f0',
+    labelTextColor: '#1e293b',
+    loopTextColor: '#e2e8f0'
   },
   flowchart: {
     useMaxWidth: true,
