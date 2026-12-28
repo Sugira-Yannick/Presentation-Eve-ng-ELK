@@ -6,6 +6,9 @@ Laboratoire réseau et SOC : topologies émulées sous EVE-NG, routage dynamique
 
 **Présentation en ligne :** https://sugira-yannick.github.io/Presentation-Eve-ng-ELK/
 
+**Anatomy interactive :** https://sugira-yannick.github.io/Presentation-Eve-ng-ELK/Supervision_SOC_Anatomy.html
+31 briques en 8 zones, 8 trajets simulés et 16 captures reconstituées, du laboratoire EVE-NG à l'alerte.
+
 ## Schéma du laboratoire
 
 ![Architecture du laboratoire](images/Diagramme-1-Architecture-Globale-du-Laboratoire.png)
@@ -43,6 +46,7 @@ Filebeat ──► Elasticsearch ──► Kibana   (conteneurs Docker, déploy�
 
 ```text
 index.html                         présentation complète
+Supervision_SOC_Anatomy.html       Anatomy interactive de la supervision et de la détection
 docs/commandes-images-eve-ng.txt   commandes d'import des images dans EVE-NG
 docs/expose*.docx                  versions Word de l'exposé (simple, complète, avancée)
 images/                            schémas et captures
